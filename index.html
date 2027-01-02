@@ -140,23 +140,22 @@ ul{padding-left:1.2em;margin:8px 0 0}li{margin-top:8px}
 <section id="pass" class="yel" hidden><div class="in"><h1 id="ph1" tabindex="-1"></h1><p id="ph2"></p><div class="row"><button class="go" id="pgo">はじめる</button><button id="pno">やめる</button></div></div></section>
 <section id="mine" hidden><div class="in"><p class="nxl" style="margin-top:8px">次にすること</p><h2 id="mh" tabindex="-1" style="margin-top:4px"></h2><p id="mp"></p>
 <div class="row"><button class="go" id="shr">LINEなどで送る</button><button id="cpl">説明とリンクをコピー</button></div><p class="sub" id="scp" role="status"></p>
+<p class="sub" style="margin:14px 0 4px">あなたのコード</p><div id="code"></div><p class="kp">このコードかリンクは、スクショかコピーでとっておいてください。データが消えても、2人分あれば、ホームの「2人のコードから結果を出す」で結果を出し直せます。</p>
 <p class="sub" style="margin:14px 0 4px">一緒に送られる説明</p><p id="msg" class="msg"></p>
 <h2>くわしく</h2>
 <details class="mo" id="mnm"><summary>呼び名と、性格の結果をつけるか</summary><label class="nm">あなたの呼び名（リンクに入ります）<input id="mme" autocomplete="off" maxlength="20"></label><label class="nm">送る相手の呼び名（リンクに入ります）<input id="mpt" autocomplete="off" maxlength="20"></label>
 <div id="mzp"><label class="nm">自分の性格の結果も、リンクにつける<select id="mzs"></select></label><p class="sub">つけると、相手の結果画面に「研究をもとにした満足度の目安」が出ます（相手も性格に答えていれば）。入るのは性格の5つの点数だけです。</p></div></details>
 <details class="mo"><summary>そばにいるなら、QRで読みとってもらう</summary><div id="qr"></div><p class="sub" style="text-align:center">相手のカメラで読みとれます</p></details>
-<details class="mo"><summary>リンクが送れないとき（コード）</summary><div id="code"></div><p class="kp">このコードかリンクは、スクショかコピーでとっておいてください。データが消えても、2人分あれば、ホームの「2人のコードから結果を出す」で結果を出し直せます。</p></details>
 <details class="mo" id="min2"><summary>相手からリンクやコードが届いたら</summary><p class="sub">届いたリンクを開くと、このスマホに結果が出ます。うまく開けないときは、ここに貼ってください。</p><label class="nm">届いたコードかリンク<input id="cd2" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="コードかリンクを貼る"></label><div class="row" style="margin-top:10px"><button id="cgo2">答え合わせする</button></div><p id="cer2" class="sub" role="status"></p></details>
 <p class="sub" style="margin-top:18px">リンクには、あなたの答えと予想、2人の呼び名が入ります（性格の結果をつけたときは、その5つの点数も入ります）。結果で全部おたがいに見えるので、送る相手にだけ渡してください。</p>
 <div class="row"><button id="mhome">ホームへ</button><button id="mres">結果にもどる</button></div></div></section>
 <section id="recv" class="yel" hidden><div class="in"><h1 tabindex="-1">相手の結果が届きました</h1><p class="nxl" style="margin-top:18px">次にすること</p><p id="rp" class="nxt"></p><div class="row" id="rl"></div><p class="sub" id="rtip" style="margin-top:16px"></p></div></section>
 <section id="pair" hidden><div class="yel"><div class="in"><h1 id="pt1" tabindex="-1"></h1><div id="big"></div><p id="pt2"></p></div></div>
 <div class="in"><div id="pch" class="row ch"></div>
-<div class="nx"><p class="nxl">次にすること</p><p id="nxt" class="nxt"></p><div class="row"><button class="go" id="kshr">結果のリンクを送る</button><button id="kcp">説明とリンクをコピー</button></div><label id="kzl" class="kz" hidden><input type="checkbox" id="kz"><span>満足度の目安も、このリンクで見られるようにする（性格の結果をリンクに入れます）</span></label><p class="sub" id="kst" role="status"></p><p class="sub">このリンクをとっておけば、データが消えても同じ結果をまた見られます。</p></div>
+<div class="nx"><p class="nxl">次にすること</p><p id="nxt" class="nxt"></p><div class="row"><button class="go" id="kshr">結果のリンクを送る</button><button id="kcp">説明とリンクをコピー</button></div><label id="kzl" class="kz" hidden><input type="checkbox" id="kz"><span>満足度の目安も、このリンクで見られるようにする（性格の結果をリンクに入れます）</span></label><p class="sub" id="kst" role="status"></p><p class="sub" style="margin:14px 0 4px">2人のコード</p><p id="kcode" class="msg"></p><p class="kp">結果のリンクか2人のコードを、スクショかコピーでとっておいてください。データが消えても、リンクを開くか、ホームの「2人のコードから結果を出す」にコードを入れると、同じ結果をもう一度出せます。</p></div>
 <div id="hit"></div><div id="ql"></div><div id="sat"></div>
 <h2>くわしく</h2>
 <details class="mo" id="dls"><summary>分野ごとに見る</summary><div id="ls"></div></details>
-<details class="mo"><summary>データが消えたときのために（2人のコード）</summary><p class="kp">結果のリンクか、下の2人のコードを、スクショかコピーでとっておいてください。データが消えても、リンクを開くか、ホームの「2人のコードから結果を出す」にコードを入れると、同じ結果をもう一度出せます。</p><p id="kcode" class="msg"></p></details>
 <details class="mo"><summary>この相性診断の根拠</summary><ul id="ev"></ul><p class="sub" id="es" style="margin-top:14px"></p></details>
 <div class="row" style="margin-top:24px"><button id="nw">別の人とやる</button><button id="pd">この相性の結果を消す</button></div></div></section>
 </main>
