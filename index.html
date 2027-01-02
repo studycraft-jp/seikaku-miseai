@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>性格と恋愛の見せ合い</title>
-<meta name="claude:search" content="自分の性格や恋愛の傾向を測り、友達と結果を見せ合うページ。性格は10問・30問・60問、恋愛は9問・28問・46問。自分のことだけ答えると横棒で傾向が出る。恋愛は2人の位置を地図に並べ、場面ごとの違いを比べる。黄色い背景に赤と青の顔の絵。ビッグファイブ、愛着スタイル、ECR-RS、ECR-GO、恋愛診断。">
+<meta name="claude:search" content="自分の性格や恋愛の傾向を測り、友達と結果を見せ合うページ。性格は10問・30問・60問、恋愛は9問・28問・46問。自分のことだけ答えると横棒で傾向が出る。相性診断は2人が答えて、近い所・ちがう所と話のきっかけを出す。1台で交代して答えるか、2台でリンクやQRコードを送り合う。恋愛は2人の位置を地図に並べ、場面ごとの違いを比べる。黄色い背景に赤と青の顔の絵。ビッグファイブ、愛着スタイル、ECR-RS、ECR-GO、恋愛診断。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -25,9 +25,11 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 <style>
 #home{min-height:100vh}#home svg{display:block;width:100%;max-height:170px;margin:0 0 16px}#home p{margin-top:10px}
 #home fieldset{border:0;margin:20px 0 0;padding:0;display:grid;gap:8px}#home legend{font-weight:700;padding:0;margin-bottom:6px}
-#kind{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}#kind button{min-height:56px;font-size:20px;font-weight:900}#kind button[aria-pressed=true]{background:#1d1b16;color:#fff}
+#kind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}#kind button{min-height:56px;font-size:20px;font-weight:900}#kind button[aria-pressed=true]{background:#1d1b16;color:#fff}
 .op{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:2px solid #1d1b16;border-radius:14px;cursor:pointer}
 .op:has(input:checked){background:#fff;box-shadow:inset 0 0 0 2px #1d1b16}.op input{width:20px;height:20px;accent-color:#d93a25;flex:none}.op b{font-size:20px;font-weight:900;width:3.2em;flex:none}.op span{font-size:14px;line-height:1.4}
+#fc .op b{width:4.6em;font-size:18px}#fh .op b{width:2.6em}
+#pst{margin-top:18px}#pst summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}#pin{width:100%;min-height:80px;border:2px solid #1d1b16;border-radius:14px;background:#fff;color:#1d1b16;padding:8px 12px;font:inherit;font-size:16px}
 .nm{display:block;font-weight:700;margin-top:18px}.nm input{width:100%;min-height:48px;border:2px solid #1d1b16;border-radius:14px;background:#fff;color:#1d1b16;padding:8px 14px;margin-top:6px;font-size:16px}
 </style>
 <main>
@@ -43,7 +45,7 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 </svg>
 <h1 tabindex="-1">性格と恋愛の見せ合い</h1>
 <p>答えるのは自分のことだけ。出てきた傾向を、友達と見せ合えます。</p>
-<div id="kind" role="group" aria-label="種類"><button id="kp">性格</button><button id="kl">恋愛</button></div>
+<div id="kind" role="group" aria-label="種類"><button id="kp">性格</button><button id="kl">恋愛</button><button id="kc">相性</button></div>
 <fieldset id="fp"><legend>問題数を選ぶ</legend>
 <label class="op"><input type="radio" name="n" id="n10" value="10" checked><b>10問</b><span>約1分。ざっくり知りたいとき</span></label>
 <label class="op"><input type="radio" name="n" id="n30" value="30"><b>30問</b><span>約3分。10問より細かく聞く。平均との比較はなし</span></label>
@@ -51,9 +53,20 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 <fieldset id="fl"><legend>問題数を選ぶ</legend><label class="op"><input type="radio" name="n" id="n9" value="9"><b>9問</b><span>約1分。恋人（前の人や想像でもOK）への気持ちを聞く</span></label>
 <label class="op"><input type="radio" name="n" id="n28" value="28"><b>28問</b><span>約3分。よりくわしい。恋人にかぎらず、人との近づき方を聞く</span></label>
 <label class="op"><input type="radio" name="n" id="n46" value="46"><b>46問</b><span>約5分。一番くわしい。恋人・親友・人全般で、どう変わるかも出る</span></label></fieldset>
-<label class="nm">呼び名（空欄でもOK）<input id="nm" maxlength="12" autocomplete="off"></label>
-<div class="row"><button class="go" id="start">はじめる</button><button id="old">前の結果を見る</button></div>
-<p class="sub">見せ合って比べるなら、同じ種類でそろえてください。回答はこの端末にだけ保存されます。</p>
+<fieldset id="fc"><legend>何で比べる？（2人とも同じ質問に答えます）</legend>
+<label class="op"><input type="radio" name="pn" id="c10" value="10"><b>性格10問</b><span>1人約1分。ざっくり。差が出にくい</span></label>
+<label class="op"><input type="radio" name="pn" id="c30" value="30"><b>性格30問</b><span>1人約3分。迷ったらこれ</span></label>
+<label class="op"><input type="radio" name="pn" id="c60" value="60"><b>性格60問</b><span>1人約6分。一番くわしい</span></label>
+<label class="op"><input type="radio" name="pn" id="c9" value="9"><b>恋愛9問</b><span>1人約1分。お互いのことを思い浮かべて答える。付き合っている2人や、親しい友達どうし向け</span></label>
+<label class="op"><input type="radio" name="pn" id="c28" value="28"><b>恋愛28問</b><span>1人約3分。人全般との近づき方。誰とでも</span></label></fieldset>
+<fieldset id="fh"><legend>やり方</legend>
+<label class="op"><input type="radio" name="how" id="h1" value="1"><b>1台</b><span>交代で答える。1人目の答えは、2人目が終わるまで見えない</span></label>
+<label class="op"><input type="radio" name="how" id="h2" value="2"><b>2台</b><span>それぞれのスマホで答えて、リンクかQRコードで送る</span></label></fieldset>
+<label class="nm"><span id="nml">呼び名（空欄でもOK）</span><input id="nm" maxlength="12" autocomplete="off"></label>
+<label class="nm" id="nm2w">2人目の呼び名（空欄でもOK）<input id="nm2" maxlength="12" autocomplete="off"></label>
+<div class="row"><button class="go" id="start">はじめる</button><button id="old">前の結果を見る</button><button id="oldp">前の相性を見る</button></div>
+<details id="pst"><summary>相手から届いたリンクを貼って開く</summary><textarea id="pin" aria-label="届いたリンク"></textarea><div class="row" style="margin-top:8px"><button id="pgo">開く</button></div><p class="sub" id="perr" role="status"></p></details>
+<p class="sub" id="hnote">見せ合って比べるなら、同じ種類でそろえてください。回答はこの端末にだけ保存されます。</p>
 </div></section>
 
 <style>
@@ -84,9 +97,9 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 .fa{display:grid;grid-template-columns:8.5em 1fr;gap:4px 12px;align-items:center;margin-top:12px;font-size:14px}.fa .tr{height:20px}.fa .tr i{top:6px;height:8px}.fa .tr .av{top:0;height:20px}.fa .tr .m{width:18px;height:18px;top:1px;margin-left:-9px}
 #all{background:var(--soft)}#all h3{margin-top:22px}#all .tr .m{border-color:var(--soft)}#all .fa{grid-template-columns:6em 1fr;overflow-wrap:anywhere}
 .fa .tr u{top:0;height:20px}.tr u{position:absolute;top:3px;height:22px;border-left:2px dashed var(--ink);opacity:.6}
-#map{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:14px auto 0;background:var(--bg);border:2px solid var(--line);border-radius:14px;overflow:hidden}
-#map::before,#map::after{content:"";position:absolute;background:var(--line)}#map::before{left:50%;top:0;bottom:0;width:2px}#map::after{top:50%;left:0;right:0;height:2px}
-#map small{position:absolute;font-size:13px;line-height:1.3;color:var(--sub);max-width:46%}#map i{position:absolute;z-index:1;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid var(--bg);color:var(--bg);font:700 15px/28px inherit;font-style:normal;font-weight:700;line-height:28px;text-align:center}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin-top:10px;font-weight:700}
+.map{position:relative;width:100%;max-width:460px;aspect-ratio:1;margin:14px auto 0;background:var(--bg);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.map::before,.map::after{content:"";position:absolute;background:var(--line)}.map::before{left:50%;top:0;bottom:0;width:2px}.map::after{top:50%;left:0;right:0;height:2px}
+.map small{position:absolute;font-size:13px;line-height:1.3;color:var(--sub);max-width:46%}.map i{position:absolute;z-index:1;width:32px;height:32px;margin:-16px;border-radius:50%;border:2px solid var(--bg);color:var(--bg);font:700 15px/28px inherit;font-style:normal;font-weight:700;line-height:28px;text-align:center}.lg{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;margin-top:10px;font-weight:700}
 .ax{max-width:460px;margin:6px auto 0;display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
 .sc{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:12px}#all .sc h3{margin:0}.sc dl{display:grid;grid-template-columns:minmax(3em,auto) 1fr;gap:4px 12px;margin:8px 0 0}.sc dt{font-weight:900;max-width:7em;overflow-wrap:anywhere}.sc dd{margin:0}.sc p{margin-top:8px}.dif{float:right;font-size:13px;font-weight:700;background:var(--y);color:#1d1b16;border-radius:8px;padding:2px 8px}
 ul{padding-left:1.2em;margin:8px 0 0}li{margin-top:8px}
@@ -100,6 +113,39 @@ ul{padding-left:1.2em;margin:8px 0 0}li{margin-top:8px}
 <h2 style="margin-top:32px">どこまで信じていい？</h2><ul id="notes"></ul>
 <p class="sub" id="src" style="margin-top:14px"></p>
 <div class="row"><button id="del">この人の結果を消す</button></div></div></section>
+
+<style>
+#hand,#recv{min-height:100vh}#hand p,#recv p{margin-top:12px}
+#send .in>p{margin-top:10px}#qr svg{display:block;width:min(100%,280px);height:auto;margin:18px auto 6px;border-radius:10px}
+#lk{margin-top:10px;font-size:13px;line-height:1.5;word-break:break-all;background:var(--soft);border-radius:10px;padding:8px 12px;user-select:all;-webkit-user-select:all}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}.st div{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.3}.st b{display:block;font-size:34px;font-weight:900;line-height:1.15}
+.tr .m.b2{width:34px;height:34px;top:-3px;margin-left:-17px;background:transparent;border:5px solid var(--fr)}
+.duo{display:flex;flex-wrap:wrap;gap:4px 16px;font-weight:700;margin-top:14px}
+#pb .b p{margin-top:6px}#pb h2{margin-top:26px}
+</style>
+<section id="hand" class="yel" hidden><div class="in">
+<h1 id="hh" tabindex="-1"></h1><p id="hp"></p>
+<div class="row"><button class="go" id="hgo"></button><button id="hno">やめる</button></div>
+</div></section>
+<section id="recv" class="yel" hidden><div class="in">
+<h1 id="rh" tabindex="-1"></h1><p id="rp"></p>
+<label class="nm">あなたの呼び名（空欄でもOK）<input id="nm3" maxlength="12" autocomplete="off"></label>
+<div class="row"><button class="go" id="rgo">答える</button><button id="rno">やめる</button></div>
+</div></section>
+<section id="send" hidden><div class="in">
+<h2 id="sh" tabindex="-1"></h2><p id="sp"></p>
+<div id="qr"></div><p class="sub" style="text-align:center" id="sq">相手のスマホのカメラで読みとれます</p>
+<div class="row"><button class="go" id="shr">LINEなどで送る</button><button id="cpl">リンクをコピー</button></div><p class="sub" id="scp" role="status"></p>
+<p id="lk"></p>
+<p class="sub">リンクには答えが入っています。診断する相手にだけ送ってください。答えはリンクの「#」より後ろに入れているので、サイトのサーバーには送られません。</p>
+<div class="row"><button id="sres"></button><button id="shome">ホームへ</button></div>
+</div></section>
+<section id="pair" hidden>
+<div class="yel"><div class="in"><h1 id="ph" tabindex="-1"></h1><p id="pl"></p></div></div>
+<div class="in" style="padding-top:16px"><div id="pch" class="row ch"></div><div id="pb"></div>
+<div class="row"><button class="go" id="pbk">結果を相手にも送る</button><button id="pnew">別の2人で相性を見る</button></div>
+<h2 style="margin-top:32px">どこまで信じていい？</h2><ul id="pn"></ul><p class="sub" id="ps" style="margin-top:14px"></p>
+<div class="row"><button id="pone">1人ずつの結果を見る</button><button id="pdel">この相性の結果を消す</button></div></div></section>
 </main>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -127,7 +173,7 @@ K[28]={q:["心の奥底で何を感じているかを人にみせるのはどち
 // 46問：恋人について9問＋一番親しい友人について同じ9問＋人全般28問
 K[46]={...K[9],q:[...K[9].q,...K[9].q,...K[28].q]};
 const isL=n=>!!K[n].ax,off=(ks,d)=>ks.map(k=>k>0?k+d:k-d);
-const WHO=['今の恋人','前の恋人','想像の相手（いたらこうなりそう、で答える）'],WS=['今の恋人','前の恋人','想像の相手'];
+const WHO=['今の恋人','前の恋人','想像の相手（いたらこうなりそう、で答える）'],WS=['今の恋人','前の恋人','想像の相手','一緒に診断する相手'];
 const AX=[{k:'不安になりやすさ',o:'見捨てられ不安',lo:'なりにくい',hi:'なりやすい',w:['不安になりにくい','不安はほどほど','不安になりやすい']},
 {k:'ほしい距離感',o:'親密性の回避',lo:'近いほうが楽',hi:'距離がほしい',w:['近い距離が心地いい','距離感はほどほど','自分の距離を守りたい']}];
 // 場面：x=どちらの軸から推測するか
@@ -151,36 +197,40 @@ const lev=(r,p)=>!r.g?(K[p.n].norm?'平均くらい':'半々くらい'):(Math.ab
 const rank=(r,p)=>!r.nm?'':!r.g?'大学生100人の中で、真ん中あたり':`大学生100人を「${r.g>0?r.t.hi:r.t.lo}」順に並べると、前から約${Math.max(1,Math.round((1-phi(Math.abs(r.x)))*100))}番目`;
 const track=(pos,l,e)=>`<div class="tr" role="img" aria-label="${esc(l)}"><i class="ln"></i>${e?`<i class="er" style="left:${e[0]}%;width:${e[1]-e[0]}%"></i>`:''}<i class="av"></i><i class="m" style="left:${pos}%"></i></div>`;
 const nameOf=(p,i)=>p.name||(i+1)+'人目';
-const KEY='misea1',blank=()=>({ver:3,v:'home',n:10,name:'',ppl:[],cur:0,i:0,tmp:[],who:0,oth:-1});
+const KEY='misea1',blank=()=>({ver:3,v:'home',n:10,name:'',ppl:[],cur:0,i:0,tmp:[],who:0,oth:-1,mode:'solo',pn:30,how:1,nm2:'',pst:0,pa:-1,rcv:null,po:'',prs:[],pcur:0,snd:null});
 let S=blank();const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const kind=()=>{const l=isL(S.n);$('n'+S.n).checked=true;$('kp').setAttribute('aria-pressed',!l);$('kl').setAttribute('aria-pressed',l);$('fp').hidden=l;$('fl').hidden=!l;$('start').textContent=(l?'恋愛':'性格')+S.n+'問をはじめる'};
-const show=(v,quiet)=>{S.v=v;for(const x of['home','quiz','res'])$(x).hidden=x!==v;
- if(v==='home'){kind();$('nm').value=S.name;$('old').hidden=!S.ppl.length}
- if(v==='quiz')quiz();if(v==='res')res();keep();
+const kind=()=>{const P=S.mode==='pair',l=isL(S.n);$('n'+S.n).checked=true;$('c'+S.pn).checked=true;$('h'+S.how).checked=true;$('kp').setAttribute('aria-pressed',!P&&!l);$('kl').setAttribute('aria-pressed',!P&&l);$('kc').setAttribute('aria-pressed',P);$('fp').hidden=P||l;$('fl').hidden=P||!l;$('fc').hidden=$('fh').hidden=$('pst').hidden=!P;
+ $('nm2w').hidden=!P||S.how!==1;$('nml').textContent=P?(S.how===1?'1人目の呼び名（空欄でもOK）':'あなたの呼び名（空欄でもOK）'):'呼び名（空欄でもOK）';
+ $('start').textContent=P?`相性（${isL(S.pn)?'恋愛':'性格'}${S.pn}問）をはじめる`:(l?'恋愛':'性格')+S.n+'問をはじめる';
+ $('hnote').textContent=P?(S.how===1?'2人とも答え終わると、このスマホに相性の結果が出ます。':'先に答えた人が、リンクかQRコードを相手に送ります。相手が答えると、相手のスマホに相性の結果が出ます。')+'回答はこの端末にだけ保存されます。':'見せ合って比べるなら、同じ種類でそろえてください。回答はこの端末にだけ保存されます。'};
+const show=(v,quiet)=>{if(v==='pair'&&!S.prs[S.pcur])v='home';if(v==='res'&&!S.ppl[S.cur])v='home';if(v==='recv'&&!S.rcv||v==='send'&&!S.snd||v==='hand'&&!S.ppl[S.pa])v='home';S.v=v;for(const x of['home','quiz','res','hand','recv','send','pair'])$(x).hidden=x!==v;
+ if(v==='home'){kind();$('nm').value=S.name;$('nm2').value=S.nm2;$('old').hidden=!S.ppl.length;$('oldp').hidden=!S.prs.length}
+ if(v==='quiz')quiz();if(v==='res')res();if(v==='hand')hand();if(v==='recv')recv();if(v==='send')send();if(v==='pair')pair();keep();
  if(!quiet){scrollTo(0,0);$(v).querySelector('[tabindex]').focus({preventScroll:true})}};
 const quiz=()=>{const k=K[S.n],N=k.q.length,L=isL(S.n);$('e7').textContent=(S.n===46&&S.i>17?K[28].e7:k.e7)||'';$('opts').className=L&&S.i>=0?'h':'';$('ends').hidden=!(L&&S.i>=0);
  if(S.i<0){$('stem').className='';$('qn').textContent='はじめに';$('bar').firstElementChild.style.width='0';$('stem').textContent='ここからの質問に出てくる「その人」を決めます';$('q').textContent='誰を思い浮かべて答える？';$('opts').innerHTML=WHO.map((l,j)=>`<button data-n="${j}">${l}</button>`).join('');return}
- $('qn').textContent=(S.i+1)+' / '+N;$('bar').firstElementChild.style.width=(S.i+1)/N*100+'%';
- const part=S.n===9||S.n===46&&S.i<9?0:S.n===46&&S.i<18?1:2;$('stem').className=L?'tag':'';$('stem').textContent=!L?k.stem:part===0?'「その人」＝'+WS[S.who]:part===1?'「その人」＝一番親しい友人':'人全般について：'+K[28].stem;$('q').textContent=k.q[S.i];$('opts').innerHTML=k.a.map((l,j)=>`<button data-n="${j+1}" aria-pressed="${S.tmp[S.i]===j+1}">${l}</button>`).join('')};
+ $('qn').textContent=(S.pst?'相性・'+(S.pst===2||S.pst===4?'2':'1')+'人目　':'')+(S.i+1)+' / '+N;$('bar').firstElementChild.style.width=(S.i+1)/N*100+'%';
+ const part=S.n===9||S.n===46&&S.i<9?0:S.n===46&&S.i<18?1:2;$('stem').className=L?'tag':'';$('stem').textContent=!L?k.stem:part===0?'「その人」＝'+(S.who===3&&S.po?S.po:WS[S.who]):part===1?'「その人」＝一番親しい友人':'人全般について：'+K[28].stem;$('q').textContent=k.q[S.i];$('opts').innerHTML=k.a.map((l,j)=>`<button data-n="${j+1}" aria-pressed="${S.tmp[S.i]===j+1}">${l}</button>`).join('')};
 const lv3=v=>v<3.5?0:v<=4.5?1:2,go=p=>K[28].ax.map(a=>mean(p,p.n===46?off(a,18):a)),fri=p=>K[9].ax.map(a=>mean(p,off(a,9))),lov=(p,g)=>g||p.n===28?go(p):K[9].ax.map(a=>mean(p,a)),pc=v=>4+(v-1)/6*92;
 const chip=p=>{$('chips').hidden=S.ppl.length<2;$('chips').innerHTML=S.ppl.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===S.cur}">${esc(nameOf(x,i))}・${(isL(x.n)?'恋愛':'')+x.n+'問'}</button>`).join('')};
 const COL=['var(--me)','var(--fr)','light-dark(#7a3fb0,#c79bf0)','light-dark(#00796b,#5fd0c0)','light-dark(#8a5a00,#e0b050)','light-dark(#b0206a,#ff8fc4)'];
 const ctx=p=>{const a=lov(p),b=fri(p),g=go(p),avg=[3.04,2.97,3.78],nm=[WS[p.who],'一番親しい友人','人全般'];
  const say=AX.map((x,i)=>{const d=a[i]-b[i];return Math.abs(d)<1.5?`「${x.k}」は、恋人と親友でだいたい同じです。`:i?`親友より恋人のほうが、${d>0?'距離がほしくなる':'近づきやすい'}ようです。`:`親友より恋人のほうが、不安に${d>0?'なりやすい':'なりにくい'}ようです。`});
  return`<h2 style="margin-top:22px">相手によって変わる？</h2><p style="margin-top:6px">${say.join('')}</p>`+AX.map((x,i)=>`<h3 style="margin-top:18px">${x.k}</h3><div class="fa">${[a,b,g].map((v,j)=>`<span>${nm[j]}</span><div class="tr" role="img" aria-label="${nm[j]} 7点中${v[i].toFixed(1)}"><i class="ln"></i>${i?'':`<u style="left:${pc(avg[j])}%"></u>`}<i class="av"></i><i class="m" style="left:${pc(v[i])}%"></i></div>`).join('')}</div><div class="en" style="margin-left:calc(8.5em + 12px)"><span>${x.lo}</span><span></span><span>${x.hi}</span></div>`).join('')+`<p class="sub" style="margin-top:8px">「人全般」だけ別の質問紙なので、上の2つとの細かい差は気にしないでください。</p>`};
+const duo=(me,o,C,k,mid)=>{const put=[],mp=v=>13+(v-1)/6*74;
+ const dots=C.map(c=>{let x=mp(c.V[0]);const y=mp(c.V[1]);while(put.some(q=>Math.abs(q.x-x)<7&&Math.abs(q.y-y)<7))x+=c.V[0]>4?-7:7;put.push({x,y});return`<i style="left:${x}%;top:${y}%;background:${c.c}">${esc([...c.n][0])}</i>`}).join('');
+ const d=me.V.map((v,i)=>Math.abs(v-o.V[i])),w=d[0]>=d[1]?0:1,far=d[w]>=k.thr;
+ return`<div class="map" role="img" aria-label="恋愛の傾向の位置"><small style="left:10px;top:8px">安心して近づく</small><small style="right:10px;top:8px;text-align:right">近づきたいけど不安</small><small style="left:10px;bottom:8px">一人の時間も平気</small><small style="right:10px;bottom:8px;text-align:right">不安だから距離をとる</small>${dots}</div><div class="ax"><span>← 不安になりにくい</span><span>不安になりやすい →</span></div><div class="ax" style="justify-content:center">上ほど近い距離が楽、下ほど距離がほしい</div><div class="lg">${C.map(c=>`<span style="color:${c.c}">● ${esc(c.n)}</span>`).join('')}</div>${mid}
+ <h3>${esc(me.n)}と${esc(o.n)}：${far?`一番ちがうのは「${AX[w].k}」`:'はっきりした違いはありません'}</h3><p style="margin-top:6px">${far?!d.some((x,i)=>x>=k.thr&&lv3(me.V[i])!==lv3(o.V[i]))?'向きは同じですが、強さに差があります。':'もし付き合ったら、「分かれやすい」と出た場面ですれ違いやすいかもしれません。先に話しておくと楽になる所です。':'2つの点数とも、差は'+k.thr+'点未満でした。誤差もあるので、だいたい近いと見てください。'}</p>
+ ${SC.map(s=>{const a=me.V[s.x],b=o.V[s.x],df=Math.abs(a-b)>=k.thr&&lv3(a)!==lv3(b);return`<div class="sc">${df?'<span class="dif">分かれやすい</span>':''}<h3>${s.t}</h3><dl><dt style="color:${me.c}">${esc(me.n)}</dt><dd>${s.r[lv3(a)]}</dd><dt style="color:${o.c}">${esc(o.n)}</dt><dd>${s.r[lv3(b)]}</dd></dl><p><b>話してみよう：</b>${s.q}</p></div>`}).join('')}`};
 const love=()=>{const p=S.ppl[S.cur],k=K[p.n],G=p.n===28,V=lov(p),nm=nameOf(p,S.cur);
  $('head').textContent=nm+(G?'は「':'の恋愛は「')+AX.map((a,i)=>a.w[lv3(V[i])]).join('・')+'」';$('lead').textContent=G?'恋人にかぎらず、人との近づき方を聞いた結果です（28問版）。':`${WS[p.who]}を思い浮かべた回答です。相手が変わると、結果も変わることがあります（${p.n}問版）。`;
  chip(p);$('key').textContent='実線は7段階の真ん中（4点）、点線は'+(G?'大学生':'成人')+'の平均です。';
  $('bars').innerHTML=AX.map((a,i)=>`<div class="b"><div class="hd"><h3>${a.k}</h3><span class="lv">${a.w[lv3(V[i])]}</span></div><div class="tr" role="img" aria-label="${a.k} 7点中${V[i].toFixed(1)}"><i class="ln"></i>${i?'':`<u style="left:${pc(k.avg)}%"></u>`}<i class="av"></i><i class="m" style="left:${pc(V[i])}%"></i></div><div class="en"><span>${a.lo}</span><span>${V[i].toFixed(1)} / 7</span><span>${a.hi}</span></div>${G&&!i?`<p class="sub">${Math.abs(V[0]-k.avg)<k.sd/2?'大学生100人の中で、真ん中あたり':`大学生100人を「不安に${V[0]>k.avg?'なりやすい':'なりにくい'}」順に並べると、前から約${Math.max(1,Math.round((1-phi(Math.abs(V[0]-k.avg)/k.sd))*100))}番目`}</p>`:''}</div>`).join('')+(p.n===46?ctx(p):'');
  const C=S.ppl.map((x,i)=>({x,i,n:nameOf(x,i)})).filter(o=>G?o.x.n===28||o.x.n===46:o.x.n===9||o.x.n===46).map((o,j)=>({...o,V:lov(o.x,G),c:COL[j%6]}));$('all').hidden=C.length<2;
  if(C.length>1){$('allh').textContent='2人の違いマップ';$('alln').textContent='点が近いほど、感じ方が似ています。近い・遠いは、相性の良し悪しではありません。'+(G?'28問版と、46問版の「人全般」の部分で比べています。':'9問版と、46問版の「恋人」の部分で比べています。');
-  let o=C.find(c=>c.i===S.oth&&c.i!==S.cur)||C.find(c=>c.i!==S.cur),me=C.find(c=>c.i===S.cur);const put=[],mp=v=>13+(v-1)/6*74;
-  const dots=C.map(c=>{let x=mp(c.V[0]);const y=mp(c.V[1]);while(put.some(q=>Math.abs(q.x-x)<7&&Math.abs(q.y-y)<7))x+=c.V[0]>4?-7:7;put.push({x,y});return`<i style="left:${x}%;top:${y}%;background:${c.c}">${esc([...c.n][0])}</i>`}).join('');
-  const d=me.V.map((v,i)=>Math.abs(v-o.V[i])),w=d[0]>=d[1]?0:1,far=d[w]>=k.thr;
-  $('rows').innerHTML=`<div id="map" role="img" aria-label="恋愛の傾向の位置"><small style="left:10px;top:8px">安心して近づく</small><small style="right:10px;top:8px;text-align:right">近づきたいけど不安</small><small style="left:10px;bottom:8px">一人の時間も平気</small><small style="right:10px;bottom:8px;text-align:right">不安だから距離をとる</small>${dots}</div><div class="ax"><span>← 不安になりにくい</span><span>不安になりやすい →</span></div><div class="ax" style="justify-content:center">上ほど近い距離が楽、下ほど距離がほしい</div><div class="lg">${C.map(c=>`<span style="color:${c.c}">● ${esc(c.n)}</span>`).join('')}</div>
-  ${C.length>2?`<p style="margin-top:20px"><b>${esc(me.n)}と比べる人</b></p><div class="row ch" id="oth" style="margin-top:8px">${C.filter(c=>c.i!==S.cur).map(c=>`<button data-o="${c.i}" aria-pressed="${c.i===o.i}">${esc(c.n)}</button>`).join('')}</div>`:''}
-  <h3>${esc(me.n)}と${esc(o.n)}：${far?`一番ちがうのは「${AX[w].k}」`:'はっきりした違いはありません'}</h3><p style="margin-top:6px">${far?!d.some((x,i)=>x>=k.thr&&lv3(me.V[i])!==lv3(o.V[i]))?'向きは同じですが、強さに差があります。':'もし付き合ったら、「分かれやすい」と出た場面ですれ違いやすいかもしれません。先に話しておくと楽になる所です。':'2つの点数とも、差は'+k.thr+'点未満でした。誤差もあるので、だいたい近いと見てください。'}</p>
-  ${SC.map(s=>{const a=me.V[s.x],b=o.V[s.x],df=Math.abs(a-b)>=k.thr&&lv3(a)!==lv3(b);return`<div class="sc">${df?'<span class="dif">分かれやすい</span>':''}<h3>${s.t}</h3><dl><dt style="color:${me.c}">${esc(me.n)}</dt><dd>${s.r[lv3(a)]}</dd><dt style="color:${o.c}">${esc(o.n)}</dt><dd>${s.r[lv3(b)]}</dd></dl><p><b>話してみよう：</b>${s.q}</p></div>`}).join('')}`}
+  let o=C.find(c=>c.i===S.oth&&c.i!==S.cur)||C.find(c=>c.i!==S.cur),me=C.find(c=>c.i===S.cur);
+  $('rows').innerHTML=duo(me,o,C,k,C.length>2?`<p style="margin-top:20px"><b>${esc(me.n)}と比べる人</b></p><div class="row ch" id="oth" style="margin-top:8px">${C.filter(c=>c.i!==S.cur).map(c=>`<button data-o="${c.i}" aria-pressed="${c.i===o.i}">${esc(c.n)}</button>`).join('')}</div>`:'')}
  $('moreh').textContent='こんなとき、どうなりやすい？';
  $('traits').innerHTML=SC.map(s=>`<div class="t"><h3>${s.t}</h3><p>${s.r[lv3(V[s.x])]}</p></div>`).join('');
  $('notes').innerHTML=[(G?'もとは30問の質問紙です。文言を原典で確認できた28問だけを使っています。不安の18問は全部、距離感は12問のうち10問です。':'検証されているのは、質問と点数までです。')+'場面ごとの反応と「ほどほど」などの区切りは、点数の意味をもとにこのページで考えた推測です。','2人の相性を予測するものではありません。会う前の回答から特定の2人の相性を当てようとした研究では、うまく予測できていません。<a href="https://doi.org/10.1177/0956797617714580">論文を見る</a>',...(G?['点線の平均は、不安についてだけ、大学生378人の値です。距離感は2問足りず、論文の平均とそのまま比べられないので出していません。','「100人中何番目」は、点数が左右対称の山形に散らばると仮定した計算です。','恋人だけについての質問ではないので、9問版と結果が違うことがあります。']:['点線の平均は、不安についてだけ、配偶者や恋人を思い浮かべて答えた成人782人の値です。距離感の平均は確認できなかったので、出していません。','不安は3問だけで測っています。1点くらいの差は誤差かもしれません。'+(p.n===9?'くわしく知りたいときは46問版を試してください。':'')]),...(p.n===46?['見出し、場面、2人のマップは「恋人」の9問の結果です。「親友」は同じ9問で、点線は友人について答えた成人961人の平均です。「人全般」は、30問の質問紙のうち文言を確認できた28問で、点線は大学生378人の平均です。']:[]),'良い悪いや、病気の判定ではありません。恋愛の不安で眠れない、生活に困るほどつらいときは、信頼できる人や学校の相談室に話してみてください。'].map(x=>`<li>${x}</li>`).join('');
@@ -199,20 +249,115 @@ const res=()=>{if(isL(S.ppl[S.cur].n))return love();$('allh').textContent='み�
  $('traits').innerHTML=R.map(r=>`<div class="t"><h3>${r.t.k} <span class="sub">${r.t.o}</span></h3><p>${r.t.d[Math.sign(r.g)+1]}</p>${r.nm?`<p class="sub">${rank(r,p)}</p>`:''}${k.fa?`<div class="fa">${k.fa[r.i].map((f,j)=>{const v=mean(p,k.key[r.i].slice(j*4,j*4+4));return`<span>${f}</span>${track(at(v-3,2),f+' 5点中'+v.toFixed(1))}`}).join('')}</div>`:''}</div>`).join('');
  $('notes').innerHTML=(k.norm?[`${k.N}の平均と比べた位置です。年齢が離れていると、比較のあてはまりは弱くなります。`,'「100人中何番目」は、点数が左右対称の山形に散らばると仮定した計算です。']:['30問版は日本人の平均値を確認できなかったため、順位は出していません。回答そのものが、どちら側に寄っているかを示しています。']).concat(k.fa?['細かい15の面は平均との比較ではなく、回答の寄り方です。縦線は「どちらともいえない」の位置です。']:[],p.n===10?['各面を2問だけで測るので、少しの差に意味はありません。気になったら60問版を試してください。']:[],['高い・低いに良い悪いはありません。病気や適性の判定には使えません。']).map(x=>`<li>${x}</li>`).join('');
  $('src').innerHTML='質問と採点'+(k.norm?'、平均値':'')+'の出典：'+k.src+'。結果の言葉と「やや」「かなり」の区切りは、このページ独自のものです。';$('cp').textContent='';arm(0)};
-$('start').onclick=()=>{S.name=$('nm').value.trim();S.i=S.n===9||S.n===46?-1:0;S.tmp=[];show('quiz')};
+$('start').onclick=()=>{S.name=$('nm').value.trim();S.tmp=[];if(S.mode==='pair'){S.nm2=$('nm2').value.trim();S.n=S.pn;S.i=0;S.who=S.n===9?3:0;S.pst=S.how===1?1:3;S.po=S.how===1?S.nm2||'2人目':''}else{S.pst=0;S.i=S.n===9||S.n===46?-1:0}show('quiz')};
 for(const n of[9,10,28,30,46,60])$('n'+n).onchange=()=>{S.n=n;kind();keep()};
-$('kp').onclick=()=>{if(isL(S.n)){S.n=10;kind();keep()}};$('kl').onclick=()=>{if(!isL(S.n)){S.n=9;kind();keep()}};
+$('kp').onclick=()=>{S.mode='solo';if(isL(S.n))S.n=10;kind();keep()};$('kl').onclick=()=>{S.mode='solo';if(!isL(S.n))S.n=9;kind();keep()};$('kc').onclick=()=>{S.mode='pair';kind();keep()};
+for(const n of[9,10,28,30,60])$('c'+n).onchange=()=>{S.pn=n;kind();keep()};for(const h of[1,2])$('h'+h).onchange=()=>{S.how=h;kind();keep()};$('nm2').oninput=()=>{S.nm2=$('nm2').value.trim();keep()};
 $('nm').oninput=()=>{S.name=$('nm').value.trim();keep()};$('old').onclick=()=>show('res');
 $('opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(S.i<0){S.who=+b.dataset.n;S.i=0;return show('quiz')}S.tmp[S.i]=+b.dataset.n;
- if(S.i<K[S.n].q.length-1){S.i++;show('quiz')}else{S.ppl.push({name:S.name,n:S.n,a:S.tmp,who:S.who});S.cur=S.ppl.length-1;S.name='';S.tmp=[];S.i=0;show('res')}};
-$('back').onclick=()=>{if(S.i>(S.n===9||S.n===46?-1:0)){S.i--;show('quiz')}else show('home')};$('quit').onclick=()=>show('home');
-$('next').onclick=()=>{S.n=S.ppl[S.cur].n;S.name='';show('home')};
+ if(S.i<K[S.n].q.length-1){S.i++;show('quiz')}else{S.ppl.push({name:S.name,n:S.n,a:S.tmp,who:S.who});const me=S.cur=S.ppl.length-1,st=S.pst;S.name='';S.tmp=[];S.i=0;S.pst=0;
+  if(st===1){S.pa=me;show('hand')}else if(st===2){addPair(S.pa,me);show('pair')}else if(st===3){S.snd={k:'a1',c:enc(S.ppl[me]),me};show('send')}else if(st===4&&S.rcv){addPair(addP(S.rcv),me);S.rcv=null;show('pair')}else show('res')}};
+$('back').onclick=()=>{if(S.i>(!S.pst&&(S.n===9||S.n===46)?-1:0)){S.i--;show('quiz')}else{const st=S.pst;S.pst=0;show(st===2?'hand':st===4?'recv':'home')}};$('quit').onclick=()=>{S.pst=0;show('home')};
+$('next').onclick=()=>{S.mode='solo';S.n=S.ppl[S.cur].n;S.name='';show('home')};
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b){S.cur=+b.dataset.i;show('res')}};
 let armed=0;const arm=v=>{armed=v;$('del').textContent=v?'もう一度押すと消えます':'この人の結果を消す'};
-$('del').onclick=()=>{if(!armed)return arm(1);S.ppl.splice(S.cur,1);S.cur=0;show(S.ppl.length?'res':'home')};
+$('del').onclick=()=>{if(!armed)return arm(1);const d=S.cur,f=i=>i>d?i-1:i;S.ppl.splice(d,1);S.prs=S.prs.filter(r=>r.a!==d&&r.b!==d).map(r=>({a:f(r.a),b:f(r.b)}));S.pcur=0;S.pa=-1;S.snd=null;S.cur=0;show(S.ppl.length?'res':'home')};
 $('rows').onclick=e=>{const b=e.target.closest('[data-o]');if(b){S.oth=+b.dataset.o;res();keep()}};
 $('copy').onclick=async()=>{const p=S.ppl[S.cur],L=isL(p.n);try{await navigator.clipboard.writeText(`${nameOf(p,S.cur)}の${L?'恋愛の傾向':`性格（${p.n}問版）`}\n`+(L?lov(p).map((v,i)=>AX[i].k+'：'+AX[i].w[lv3(v)]):calc(p).map(r=>r.t.k+'：'+lev(r,p))).join('\n'));$('cp').textContent='コピーしました。'}catch(e){$('cp').textContent='コピーできませんでした。スクリーンショットで保存してください。'}};
+// 小さなQRコード生成（バイトモード・誤り訂正M・型1〜20）
+const QR=text=>{const D=[...new TextEncoder().encode(text)],E=[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],NB=[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16];
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r},cap=v=>Math.floor(raw(v)/8)-E[v]*NB[v];
+ let v=1;while(v<=20&&4+(v<10?8:16)+D.length*8>cap(v)*8)v++;if(v>20)return null;
+ const bits=[],put=(x,n)=>{for(let i=n-1;i>=0;i--)bits.push(x>>>i&1)},cb=cap(v)*8;put(4,4);put(D.length,v<10?8:16);D.forEach(b=>put(b,8));
+ put(0,Math.min(4,cb-bits.length));put(0,(8-bits.length%8)%8);for(let p=0xEC;bits.length<cb;p^=0xFD)put(p,8);
+ const dat=[];for(let i=0;i<cb;i+=8)dat.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0));
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+ const el=E[v],nb=NB[v],rc=Math.floor(raw(v)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb);
+ const dv=Array(el).fill(0);dv[el-1]=1;for(let i=0,r=1;i<el;i++,r=mul(r,2))for(let j=0;j<el;j++){dv[j]=mul(dv[j],r);if(j+1<el)dv[j]^=dv[j+1]}
+ const blk=[];for(let i=0,k=0;i<nb;i++){const d=dat.slice(k,k+sl-el+(i<ns?0:1));k+=d.length;const rm=Array(el).fill(0);for(const b of d){const f=b^rm.shift();rm.push(0);dv.forEach((c,j)=>rm[j]^=mul(c,f))}if(i<ns)d.push(0);blk.push(d.concat(rm))}
+ const cw=[];for(let i=0;i<blk[0].length;i++)blk.forEach((b,j)=>{if(i!==sl-el||j>=ns)cw.push(b[i])});
+ const N=v*4+17,M=[...Array(N)].map(()=>Array(N).fill(0)),F=[...Array(N)].map(()=>Array(N).fill(0)),sf=(x,y,d)=>{M[y][x]=d?1:0;F[y][x]=1};
+ for(let i=0;i<N;i++){sf(6,i,i%2==0);sf(i,6,i%2==0)}
+ for(const[x,y]of[[3,3],[N-4,3],[3,N-4]])for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),a=x+dx,b=y+dy;if(a>=0&&a<N&&b>=0&&b<N)sf(a,b,d!=2&&d!=4)}
+ if(v>1){const n=Math.floor(v/7)+2,st=Math.ceil((v*4+4)/(n*2-2))*2,P=[6];for(let p=N-7;P.length<n;p-=st)P.splice(1,0,p);
+  P.forEach((x,i)=>P.forEach((y,j)=>{if(i==0&&j==0||i==0&&j==n-1||i==n-1&&j==0)return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)sf(x+dx,y+dy,Math.max(Math.abs(dx),Math.abs(dy))!=1)}))}
+ const fmt=m=>{const d=m;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412,g=i=>(b>>>i)&1;
+  for(let i=0;i<=5;i++)sf(8,i,g(i));sf(8,7,g(6));sf(8,8,g(7));sf(7,8,g(8));for(let i=9;i<15;i++)sf(14-i,8,g(i));
+  for(let i=0;i<8;i++)sf(N-1-i,8,g(i));for(let i=8;i<15;i++)sf(8,N-15+i,g(i));sf(8,N-8,1)};
+ fmt(0);if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=v<<12|r;for(let i=0;i<18;i++){const t=(b>>>i)&1,a=N-11+i%3,c=Math.floor(i/3);sf(a,c,t);sf(c,a,t)}}
+ let i=0;for(let r=N-1;r>=1;r-=2){if(r==6)r=5;for(let t=0;t<N;t++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)==0?N-1-t:t;if(!F[y][x]&&i<cw.length*8){M[y][x]=(cw[i>>>3]>>>(7-(i&7)))&1;i++}}}
+ const MK=[(x,y)=>(x+y)%2==0,(x,y)=>y%2==0,(x,y)=>x%3==0,(x,y)=>(x+y)%3==0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2==0,(x,y)=>x*y%2+x*y%3==0,(x,y)=>(x*y%2+x*y%3)%2==0,(x,y)=>((x+y)%2+x*y%3)%2==0];
+ const ap=m=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MK[m](x,y))M[y][x]^=1};
+ const pen=()=>{let s=0,dk=0;for(let a=0;a<N;a++)for(const h of[0,1]){let run=1;for(let b=1;b<N;b++){const c=h?M[a][b]:M[b][a],p=h?M[a][b-1]:M[b-1][a];if(c==p){run++;if(run==5)s+=3;else if(run>5)s++}else run=1}}
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){dk+=M[y][x];if(x<N-1&&y<N-1&&M[y][x]==M[y][x+1]&&M[y][x]==M[y+1][x]&&M[y][x]==M[y+1][x+1])s+=3}return s+Math.floor(Math.abs(dk*20-N*N*10)/(N*N))*10};
+ let best=0,bp=1e9;for(let m=0;m<8;m++){ap(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m}ap(m)}ap(best);fmt(best);return M};
+const qrSvg=t=>{const M=QR(t);if(!M)return'';const N=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));return`<svg viewBox="0 0 ${N+8} ${N+8}" role="img" aria-label="リンクのQRコード" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`};
+// ---- 相性診断 ----
+const SITE=location.protocol==='https:'&&/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://studycraft-jp.github.io/seikaku-miseai/';
+// 1人分を「問題数2桁・相手の種類1桁・答えの数字・呼び名」の文字列にする。2人分は「-」でつなぐ
+const enc=p=>String(p.n).padStart(2,'0')+(p.n===9?p.who:0)+p.a.join('')+encodeURIComponent(p.name||'').replace(/[-_.!~*'()]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
+const dec=s=>{const n=+s.slice(0,2);if(![9,10,28,30,60].includes(n))return null;const who=+s[2],N=K[n].q.length,ans=s.slice(3,3+N);
+ if(!(who>=0&&who<=3)||!new RegExp('^[1-'+K[n].a.length+']{'+N+'}$').test(ans))return null;let name;try{name=decodeURIComponent(s.slice(3+N))}catch(e){return null}
+ return{name:[...name.replace(/[\u0000-\u001f]/g,'')].slice(0,12).join('').trim(),n,a:[...ans].map(Number),who:n===9?who:0}};
+const addP=o=>{const j=S.ppl.findIndex(p=>p.n===o.n&&p.name===o.name&&p.who===o.who&&p.a.join('')===o.a.join(''));if(j>=0)return j;S.ppl.push(o);return S.ppl.length-1};
+const addPair=(a,b)=>{let j=S.prs.findIndex(r=>r.a===a&&r.b===b);if(j<0){S.prs.push({a,b});j=S.prs.length-1}S.pcur=j};
+const openCode=(k,c)=>{const P=c.split('-').map(dec);if(P.some(x=>!x))return false;
+ if(k==='a1'&&P.length===1){S.rcv=P[0];S.pst=0;show('recv');return true}
+ if(k==='b1'&&P.length===2&&P[0].n===P[1].n){addPair(addP(P[0]),addP(P[1]));S.pst=0;show('pair');return true}return false};
+const lab=n=>(isL(n)?'恋愛':'性格')+n+'問';
+const hand=()=>{const a=S.ppl[S.pa],b=S.nm2||'2人目';$('hh').textContent=`次は${b}の番です`;$('hp').textContent=`${a.name||'1人目'}の回答はしまいました。スマホを${b}に渡してください。${a.name||'1人目'}の答えは、${b}が答え終わるまで見えません。`+(a.n===9?`質問の「その人」は${a.name||'1人目'}のことです。`:'');$('hgo').textContent=b+'がはじめる'};
+$('hgo').onclick=()=>{S.name=S.nm2;S.n=S.ppl[S.pa].n;S.who=S.n===9?3:0;S.po=S.ppl[S.pa].name||'1人目';S.pst=2;S.i=0;S.tmp=[];show('quiz')};$('hno').onclick=()=>show('home');
+const recv=()=>{const r=S.rcv,nm=r.name||'相手';$('rh').textContent=`${nm}から相性診断が届きました`;$('rp').textContent=`${lab(r.n)}です。あなたも同じ質問に答えると、このスマホに2人の結果が出ます。${nm}の答えは、あなたが答え終わるまで見えません。`+(r.n===9?`質問の「その人」は${nm}のことです。`:'');$('nm3').value=''};
+$('rgo').onclick=()=>{addP(S.rcv);S.name=$('nm3').value.trim();S.n=S.rcv.n;S.who=S.n===9?3:0;S.po=S.rcv.name||'送ってくれた人';S.pst=4;S.i=0;S.tmp=[];show('quiz')};$('rno').onclick=()=>{S.rcv=null;show('home')};
+const link=()=>SITE+'#'+S.snd.k+'='+S.snd.c;
+const send=()=>{const s=S.snd,A=s.k==='b1'?S.ppl[S.prs[S.pcur]?.a]:null;
+ $('sh').textContent=s.k==='a1'?`${S.ppl[s.me]?.name||'あなた'}の回答ができました。相手に送ってください`:'2人の結果を送る';
+ $('sp').textContent=s.k==='a1'?`相手がこのリンクを開いて同じ${lab(S.ppl[s.me]?.n)}に答えると、相手のスマホに2人の相性が出ます。あなたのスマホでも見たいときは、相手から「結果を相手にも送る」のリンクをもらってください。`:`このリンクを${A?.name||'相手'}が開くと、そのスマホでも同じ相性の結果が見られます。`;
+ $('qr').innerHTML=qrSvg(link());$('sq').hidden=!$('qr').innerHTML;$('lk').textContent=link();$('scp').textContent='';$('shr').hidden=!navigator.share;$('sres').textContent=s.k==='a1'?'自分の結果を見る':'2人の結果にもどる'};
+$('shr').onclick=async()=>{try{await navigator.share({title:'相性診断',text:'相性診断の回答を送ります。開いて答えてね。',url:link()})}catch(e){if(e.name!=='AbortError')$('scp').textContent='送れませんでした。「リンクをコピー」を使ってください。'}};
+$('cpl').onclick=async()=>{try{await navigator.clipboard.writeText(link());$('scp').textContent='コピーしました。LINEなどに貼って送ってください。'}catch(e){$('scp').textContent='コピーできませんでした。下のリンクを長押ししてコピーしてください。'}};
+$('sres').onclick=()=>{if(S.snd.k==='a1'){S.cur=S.snd.me;show('res')}else show('pair')};$('shome').onclick=()=>show('home');
+$('oldp').onclick=()=>show('pair');
+$('pgo').onclick=()=>{const m=$('pin').value.match(/(a1|b1)=([0-9A-Za-z%\-]+)/);if(m&&openCode(m[1],m[2])){$('pin').value='';$('perr').textContent=''}else $('perr').textContent='読みとれませんでした。届いたリンクを、全部そのまま貼ってください。'};
+// 性格：差が大きいときの説明（Hは高いほう、Lは低いほうの呼び名）
+const PT=[{f:(H,L)=>`${H}は人と会って元気になるほう、${L}は静かな時間で元気になるほう。遊ぶ回数や、大人数か少人数かで、ペースが分かれやすい所です。`,s:'にぎやかさの好みが近いので、遊び方のペースは合わせやすそうです。',q:'元気が出るのは、人と会った後？ 一人の時間の後？'},
+{f:(H,L)=>`${H}は相手に合わせて気をつかうほう、${L}は思ったことを率直に言うほう。${L}の一言が${H}には強く聞こえたり、${H}の遠慮が${L}には分かりにくかったりするかもしれません。`,s:'気のつかい方や言い方の温度が近いので、話し方は合わせやすそうです。',q:'言いにくいこと、はっきり言ってほしい？ やわらかく言ってほしい？'},
+{f:(H,L)=>`${H}は予定や片づけをきっちりしたいほう、${L}はその場で決めるおおらかなほう。待ち合わせの時間や旅行の計画で、差が出やすい所です。`,s:'予定の立て方や時間の感覚が近いので、一緒に何かするときの段取りは合わせやすそうです。',q:'旅行の計画、どこまで決めておきたい？'},
+{f:(H,L)=>`${H}は不安や気分の波を感じやすいほう、${L}は落ち着いているほう。${H}が心配しているとき、${L}の「大丈夫」が軽く聞こえることがあるかもしれません。`,s:'気持ちのゆれ方が近いので、相手のしんどさは想像しやすそうです。',q:'落ちこんだとき、そばにいてほしい？ そっとしておいてほしい？'},
+{f:(H,L)=>`${H}は新しいことや考えごとが好きなほう、${L}は身近で具体的なことを大事にするほう。行きたい場所や話したい話題が分かれやすい所です。`,s:'新しいものと定番もの、好みのバランスが近いので、行き先や話題は選びやすそうです。',q:'はじめての店と、いつもの店、どっちに行きたい？'}];
+const LV=['近い','少しちがう','はっきりちがう'];
+const track2=(a,b,l)=>`<div class="tr" role="img" aria-label="${esc(l)}"><i class="ln"></i><i class="av"></i><i class="m" style="left:${a}%"></i><i class="m b2" style="left:${b}%"></i></div>`;
+const J20='Joel et al.（2020）Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies. <i>PNAS</i>, 117(32), 19061-19071. <a href="https://doi.org/10.1073/pnas.1917036117">論文を見る</a>',
+ J17='Joel, Eastwick, &amp; Finkel（2017）Is romantic desire predictable? <i>Psychological Science</i>, 28(10), 1478-1489. <a href="https://doi.org/10.1177/0956797617714580">論文を見る</a>';
+const NOTE0=['近い・ちがうは、相性の良し悪しではありません。43の研究、約1万1千組のカップルをまとめた分析では、付き合いの満足度を一番よく予測したのは、相手への感謝や信頼など「2人の関係をどう感じているか」でした。相手の性格や愛着の傾向は、自分のものに比べて予測にほとんど上乗せしませんでした。',
+ '会う前の性格などの回答から、特定の2人が惹かれ合うかを当てようとした研究でも、うまく予測できていません。'];
+const pair=()=>{const r=S.prs[S.pcur],A=S.ppl[r.a],B=S.ppl[r.b],na=A.name||'1人目',nb=B.name?(B.name===A.name?B.name+'（2）':B.name):'2人目';
+ $('pch').hidden=S.prs.length<2;$('pch').innerHTML=S.prs.map((x,i)=>`<button data-p="${i}" aria-pressed="${i===S.pcur}">${esc(S.ppl[x.a].name||'1人目')}×${esc(S.ppl[x.b].name||'2人目')}・${lab(S.ppl[x.a].n)}</button>`).join('');
+ const lg=`<div class="duo"><span style="color:var(--me)">● ${esc(na)}</span><span style="color:var(--fr)">◯ ${esc(nb)}</span></div>`;parm(0);
+ if(isL(A.n))return pairL(A,B,na,nb,lg);
+ const k=K[A.n],RA=calc(A),RB=calc(B),D=T.map((t,i)=>{const d=Math.abs(RA[i].x-RB[i].x),cut=k.norm?1.96*Math.sqrt(2*(1-k.norm[i][2])):1,l=d>=cut?2:d>=cut/2?1:0,h=RA[i].x>=RB[i].x;return{t,i,d,l,H:h?na:nb,L:h?nb:na}}),cnt=[0,1,2].map(l=>D.filter(x=>x.l===l).length);
+ $('ph').textContent=`${na}と${nb}は「${cnt[2]>=2?'ちがいがはっきりある2人':cnt[0]>=4?'似ている所が多い2人':'似ている所も、ちがう所もある2人'}」`;
+ $('pl').textContent=`${lab(A.n)}で比べました。似ている・ちがうは、相性の良し悪しではありません。話のきっかけにしてください。`;
+ $('pb').innerHTML=`<div class="st">${cnt.map((c,l)=>`<div><b>${c}</b>${LV[l]}</div>`).join('')}</div>${lg}<p class="sub" style="margin-top:4px">${k.norm?'縦線は大学生の平均です。':'縦線は「どちらともいえない」の位置です。'}ちがいが大きい順に並べています。</p>`+
+  [...D].sort((a,b)=>b.d-a.d).map(x=>`<div class="b"><div class="hd"><h3>${x.t.k}</h3><span class="lv">${LV[x.l]}</span></div>${track2(RA[x.i].p,RB[x.i].p,`${x.t.k}：${na}は${lev(RA[x.i],A)}、${nb}は${lev(RB[x.i],B)}`)}<div class="en"><span>${x.t.lo}</span><span></span><span>${x.t.hi}</span></div><p>${x.l?esc(PT[x.i].f(x.H,x.L)):PT[x.i].s}</p>${x.l?`<p><b>話してみよう：</b>${PT[x.i].q}</p>`:''}</div>`).join('');
+ $('pn').innerHTML=[...NOTE0,(k.norm?'「はっきりちがう」は、2人の差が、同じ人が時間をおいて答え直したときの点数のぶれ（再検査信頼性）から計算した誤差の範囲を超えたときです。「少しちがう」は、その半分以上の差です。':'30問版は日本人の平均やばらつきを確認できなかったので、5点満点で1点以上の差を「はっきりちがう」、0.5点以上を「少しちがう」にしています。この区切りは、このページで決めた目安です。'),
+  ...(A.n===10?['10問版は各面を2問だけで測るので、誤差が大きく、差が出にくくなっています。くわしく比べたいときは30問か60問で試してください。']:[]),'「ちがうときに起きやすいこと」の文は、点数の意味をもとにこのページで考えた推測です。','自分で答えた結果です。まわりから見たその人とは、違うことがあります。'].map(x=>`<li>${x}</li>`).join('');
+ $('ps').innerHTML='質問と採点'+(k.norm?'、平均値':'')+'の出典：'+k.src+'。相性についての研究：'+J20+'。'+J17+'。'};
+const pairL=(A,B,na,nb,lg)=>{const G=A.n===28,k=K[A.n],C=[{n:na,V:lov(A,G),c:'var(--me)',i:0},{n:nb,V:lov(B,G),c:'var(--fr)',i:1}];
+ $('ph').textContent=`${na}と${nb}の恋愛の相性`;$('pl').textContent=G?'人全般との近づき方で比べた結果です（28問版）。':'お互いのことを思い浮かべて答えた結果です（9問版）。近い・遠いは、相性の良し悪しではありません。';
+ $('pb').innerHTML=lg+(G?'':`<p style="margin-top:10px">${esc(na)}から${esc(nb)}へ：${AX.map((a,i)=>a.w[lv3(C[0].V[i])]).join('・')}<br>${esc(nb)}から${esc(na)}へ：${AX.map((a,i)=>a.w[lv3(C[1].V[i])]).join('・')}</p>`)+
+  AX.map((a,i)=>`<div class="b"><div class="hd"><h3>${a.k}</h3><span class="lv">差 ${Math.abs(C[0].V[i]-C[1].V[i]).toFixed(1)}点</span></div>${track2(pc(C[0].V[i]),pc(C[1].V[i]),`${a.k}：${na}は7点中${C[0].V[i].toFixed(1)}、${nb}は7点中${C[1].V[i].toFixed(1)}`)}<div class="en"><span>${a.lo}</span><span></span><span>${a.hi}</span></div></div>`).join('')+
+  `<h2>2人の位置</h2>`+duo(C[0],C[1],C,k,'');
+ $('pn').innerHTML=[...NOTE0,`「一番ちがう」「分かれやすい」は、差が${k.thr}点以上で、しかも「なりにくい・ほどほど・なりやすい」の区切りが違うときに出しています。この区切りと場面ごとの反応は、このページで考えた目安です。`,
+  ...(G?['恋人だけについての質問ではありません。28問は、30問の質問紙のうち文言を原典で確認できたものです。']:['9問版は、恋人や親友など特定の1人について答えるための質問紙です。ここでは、お互いのことを「その人」として答えています。相手への気持ちが結果に出るので、見せ合うのは2人が納得してからにしてください。','不安は3問だけで測っています。1点くらいの差は誤差かもしれません。']),
+  '良い悪いや、病気の判定ではありません。恋愛の不安で眠れない、生活に困るほどつらいときは、信頼できる人や学校の相談室に話してみてください。'].map(x=>`<li>${x}</li>`).join('');
+ $('ps').innerHTML='質問と採点の出典：'+(G?'中尾達馬・加藤和生（2004）「“一般他者”を想定した愛着スタイル尺度の信頼性と妥当性の検討」『九州大学心理学研究』5, 19-27. <a href="https://doi.org/10.15017/3567">論文を見る</a>。':'古村健太郎・村上達也・戸田弘二（2016）「アダルト・アタッチメント・スタイル尺度（ECR-RS）日本語版の妥当性評価」『心理学研究』87(3), 303-313. <a href="https://doi.org/10.4992/jjpsy.87.15208">論文を見る</a>。特定の相手について答える使い方は、<a href="https://labs.psychology.illinois.edu/~rcfraley/measures/relstructures.htm">原版の作者の説明</a>にならっています。')+'相性についての研究：'+J20+'。'+J17+'。'};
+$('pch').onclick=e=>{const b=e.target.closest('[data-p]');if(b){S.pcur=+b.dataset.p;show('pair')}};
+$('pbk').onclick=()=>{const r=S.prs[S.pcur];S.snd={k:'b1',c:enc(S.ppl[r.a])+'-'+enc(S.ppl[r.b])};show('send')};
+$('pnew').onclick=()=>{S.mode='pair';S.name='';S.nm2='';show('home')};$('pone').onclick=()=>{S.cur=S.prs[S.pcur].a;show('res')};
+let parmed=0;const parm=v=>{parmed=v;$('pdel').textContent=v?'もう一度押すと消えます':'この相性の結果を消す'};
+$('pdel').onclick=()=>{if(!parmed)return parm(1);S.prs.splice(S.pcur,1);S.pcur=0;show(S.prs.length?'pair':'home')};
 const boot=d=>{let o=d?.ver===3?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
- if(o?.ver===3)S=Object.assign(blank(),o);show(S.v,1)};
+ if(o?.ver===3)S=Object.assign(blank(),o);const m=location.hash.match(/^#(a1|b1)=([0-9A-Za-z%\-]+)$/);if(m){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}if(openCode(m[1],m[2]))return}show(S.v,1)};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(boot):boot(h?.data);
 }</script></body></html>
