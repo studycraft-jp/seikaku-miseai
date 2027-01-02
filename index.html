@@ -132,7 +132,7 @@ ul{padding-left:1.2em;margin:8px 0 0}li{margin-top:8px}
 .say{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:10px}
 .tr .p2{width:26px;height:26px;top:1px;margin-left:-13px;border-radius:50%;background:var(--fr);border:3px solid var(--bg)}
 .st{display:grid;grid-template-columns:1fr 1fr;gap:8px}.st div{border-radius:14px;padding:12px 14px;background:var(--soft);line-height:1.35;font-size:14px;font-weight:700}.st b{display:block;font-size:34px;line-height:1.1;font-weight:900}.st .hot{background:#ffd43b;color:#1d1b16}
-.gr{margin-top:28px}.gr summary{font-size:21px;font-weight:900;line-height:1.35;cursor:pointer;padding:8px 0}.gr summary:focus-visible{outline:3px solid var(--fr)}
+.gr{margin-top:28px}.qf{margin:10px 0 0;gap:8px}.qf button{min-height:40px;padding:4px 12px;font-size:15px}.qf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.qi{border:2px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}.qi.hot{border-color:#ffd43b}.qi .qh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.qi h3{font-size:16px;line-height:1.45}.qi .tg{flex:none;font-size:13px;font-weight:900;border-radius:999px;padding:2px 10px;background:var(--soft)}.qi .qp{margin-top:10px}.qi .qa{display:flex;gap:10px;align-items:baseline}.qi .qa b{flex:none;max-width:7em;overflow-wrap:anywhere}.qi .qa span{font-weight:700}.qi .qg{font-size:14px;color:var(--sub);margin-top:2px}.qi .ok,.qi .ng{font-weight:900;font-size:16px;margin-right:4px}.qi .ok{color:light-dark(#2b8a3e,#69db7c)}.qi .ng{color:var(--me)}.gr summary{font-size:21px;font-weight:900;line-height:1.35;cursor:pointer;padding:8px 0}.gr summary:focus-visible{outline:3px solid var(--fr)}
 .cd{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}.cd.hot{border-color:#ffd43b}.cd h3{font-size:18px}.cd dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.cd dt{font-weight:900;max-width:7em;overflow-wrap:anywhere}.cd dd{margin:0}.cd p{font-size:14px;margin-top:8px;color:var(--sub)}
 #hit .hb{margin-top:16px}#hit .bar{position:relative;height:20px;border-radius:10px;background:var(--line);margin-top:6px}#hit .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:10px}#hit .bar u{position:absolute;top:-4px;bottom:-4px;border-left:3px dashed var(--ink)}#hit p{font-size:15px;margin-top:6px}
 .pf{padding:14px 0;border-bottom:1px solid var(--line)}.pf .en{grid-template-columns:1fr 1fr;color:var(--ink);font-size:14px}.pf p{margin-top:8px}
@@ -150,7 +150,7 @@ ul{padding-left:1.2em;margin:8px 0 0}li{margin-top:8px}
 <section id="recv" class="yel" hidden><div class="in"><h1 tabindex="-1">相手の結果が届きました</h1><p id="rp"></p><div class="row" id="rl"></div></div></section>
 <section id="pair" hidden><div class="yel"><div class="in"><h1 id="pt1" tabindex="-1"></h1><div id="big"></div><p id="pt2"></p></div></div>
 <div class="in"><div id="pch" class="row ch"></div>
-<div class="st" id="st"></div><div id="hit"></div><div id="sat"></div><div id="ls"></div>
+<div id="hit"></div><div id="ql"></div><div id="sat"></div><div id="ls"></div>
 <div class="row"><button class="go" id="bk">相手にもコードを送る</button><button id="nw">別の人とやる</button></div>
 <h2>この結果をとっておく</h2><p>データが消えても、この2つのリンクを、ホームの「2人のコードから結果を出す」に入れると、同じ結果をもう一度出せます。メモやLINEのトークに残しておいてください。</p><p id="kcode" class="msg"></p><div class="row"><button id="kcp">2人分のリンクをコピー</button></div><p class="sub" id="kst" role="status"></p>
 <h2>この相性診断の根拠</h2><ul id="ev"></ul><p class="sub" id="es" style="margin-top:14px"></p>
@@ -413,17 +413,23 @@ pair:()=>{const c=C(),x=c.ls[c.cur];if(!x?.b)return show('home');$('kcode').text
  const D=c.ls.map((y,i)=>({y,i})).filter(o=>o.y.b);$('pch').hidden=D.length<2;$('pch').innerHTML=D.map(o=>`<button data-i="${o.i}" aria-pressed="${o.i===c.cur}">${esc(meN(o.y))}と${esc(ptN(o.y))}</button>`).join('');
  const ty=sm?(hi?['似ていて、よくわかり合っている2人','説明しなくても通じることが多そうです。']:['似ているのに、まだ気づいていない2人','思っているより、同じことを考えています。']):(hi?['ちがいを、よく知っている2人','好みは分かれても、相手の選び方が見えています。']:['まだまだ発見がある2人','相手の意外な一面が、いくつも見つかりました。']);
  $('pt1').textContent=`${a}と${b}は、${ty[0]}`;$('big').innerHTML=`<b>${Math.round(h*100)}</b><span>％　わかり合い度</span>`;$('pt2').textContent=`${ty[1]}おたがいの答えを、${2*N}問中${M.ha+M.hb}問当てました。でたらめに選んでも、25％くらいは当たります。`;
- const nm=['答えがちがって、予想も外れた','ちがうと、ちゃんと知っていた','答えは同じなのに、予想が外れた','同じだと、わかっていた'];
- $('st').innerHTML=[0,1,2,3].map(k=>`<div${k||!M.g[0].length?'':' class="hot"'}><b>${M.g[k].length}</b>${nm[k]}</div>`).join('');
+ 
  const bar=(n,who,ot,hit,sure,pj,col)=>{const d=sure-hit;return`<div class="hb"><div class="hd"><h3>${n}の予想</h3><span class="lv" style="color:${col}">${hit} / ${N}問 正解</span></div><div class="bar" role="img" aria-label="${n}は${hit}問正解、自信は${sure}問"><i style="width:${hit/N*100}%;background:${col}"></i><u style="left:${sure/N*100}%"></u></div><p>「いくつ当たる？」の答えは${sure}問（点線）。${d>=2?`<b>思っていたより${d}問少なめ。</b>わかっているつもりだった所がありそうです。`:d<=-2?`<b>思っていたより${-d}問多く当たっています。</b>自分で思うより、相手をわかっています。`:'<b>自信と実際が、ほぼ同じです。</b>'}${hit<nd?`（${nd}問以上で、勘とは言いにくくなります）`:''}${pj?`<br>はずした${N-hit}問のうち${pj}問は、自分と同じ答えを予想していました。`:''}</p></div>`};
  rsat(x);$('hit').innerHTML='<h2>どれだけ相手をわかっていた？</h2>'+bar(ea,a,b,M.ha,A.sure,M.pa,'var(--me)')+bar(eb,b,a,M.hb,B.sure,M.pb,'var(--fr)');
- const card=(o,k)=>{const w=W[o.i],t=[];if(!o.ha)t.push(`${ea}の予想では、${eb}は「${w[o.ga+1]}」`);if(!o.hb)t.push(`${eb}の予想では、${ea}は「${w[o.gb+1]}」`);return`<div class="cd${k?'':' hot'}"><h3>${w[0]}</h3><dl><dt style="color:var(--me)">${ea}</dt><dd>${w[o.a+1]}</dd><dt style="color:var(--fr)">${eb}</dt><dd>${w[o.b+1]}</dd></dl>${t.length?`<p>${t.join('<br>')}</p>`:''}</div>`};
- const ds=['すれちがいやすいのはここです。2人の答えはちがっていて、片方か両方が予想を外しました。「なんでそれを選んだ？」と聞いてみてください。','好みは別でも、相手の答えを2人とも当てています。','2人の答えは同じでした。片方か両方が、ちがうと思っていました。','2人とも、相手も同じだと当てました。'];
+
+
  const ar=AR.map((t,k)=>{const L=M.L.filter(o=>W0[o.i][0]===k);return{t,n:L.length,s:L.filter(o=>o.same).length,h:L.filter(o=>o.ha).length+L.filter(o=>o.hb).length}}).filter(o=>o.n).sort((p,q)=>q.s/q.n-p.s/p.n),az=ar[ar.length-1];
  const mx=ar.filter(o=>o.s/o.n===ar[0].s/ar[0].n),mn=ar.filter(o=>o.s/o.n===az.s/az.n),jn=z=>z.map(o=>'「'+o.t+'」').join('');
  $('ls').innerHTML=(N>=20?`<h2>分野ごとに見ると</h2><p class="sub">${mx.length+mn.length<=5&&ar[0].s/ar[0].n>az.s/az.n?`答えが一番そろったのは${jn(mx)}、一番分かれたのは${jn(mn)}です。`:'分野による大きなかたよりはありません。'}1分野の問題が少ないので、だいたいの傾向です。</p>${ar.map(o=>`<div class="f"><div class="hd"><h3>${o.t}</h3><span class="lv">${o.n}問中 ${o.s}問が同じ</span></div><div class="bar"><i style="width:${o.s/o.n*100}%"></i></div><p>おたがいの答えを当てたのは ${2*o.n}回中 ${o.h}回</p></div>`).join('')}`:'')+
- [0,2,1,3].filter(k=>M.g[k].length).map(k=>`<details class="gr"${k?'':' open'}><summary>${nm[k]}（${M.g[k].length}）</summary><p class="sub">${ds[k]}</p>${M.g[k].map(o=>card(o,k)).join('')}</details>`).join('');
- $('bk').hidden=!!x.one;$('ev').innerHTML=[...EV,`<b>確かめられていないこと：</b>質問と選択肢、分野の分け方はこのページのために作ったもので、大人数での検証はしていません。見出しの4つの分け方（答えの一致と正解が、それぞれ半分以上か）も、このページで決めた目安です。多くの人が選びやすい答えは、相手を知らなくても当たりやすくなります。`].map(t=>`<li>${t}</li>`).join('');$('es').innerHTML='出典：'+SRC}};
+'';
+
+ const miss=M.L.filter(o=>!o.ha||!o.hb).length,dif=N-M.same;
+ const qrow=(n,col,ans,on,gs,hit)=>`<div class="qp"><div class="qa"><b style="color:${col}">${n}</b><span>${ans}</span></div><div class="qg"><span class="${hit?'ok':'ng'}" aria-label="${hit?'当たり':'外れ'}">${hit?'○':'×'}</span>${on}の予想：${gs}</div></div>`;
+ const qcard=(o,k)=>{const w=W[o.i];return`<div class="qi${!o.same&&(!o.ha||!o.hb)?' hot':''}"><div class="qh"><h3>${k+1}. ${w[0]}</h3><span class="tg">${o.same?'同じ':'ちがう'}</span></div>${qrow(ea,'var(--me)',w[o.a+1],eb,w[o.gb+1],o.hb)}${qrow(eb,'var(--fr)',w[o.b+1],ea,w[o.ga+1],o.ha)}</div>`};
+ const QF=[['全部',()=>1,N],['予想が外れた',o=>!o.ha||!o.hb,miss],['答えがちがう',o=>!o.same,dif],['答えが同じ',o=>o.same,M.same]];
+ const qdraw=f=>{$('qfl').querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===f));$('qli').innerHTML=M.L.map((o,k)=>QF[f][1](o)?qcard(o,k):'').join('')||'<p class="sub">あてはまる問題はありません。</p>'};
+ $('ql').innerHTML=`<h2>1問ずつ見る</h2><p class="sub">それぞれの答えと、相手がどう予想したかです。○は相手が当てた、×は外した予想です。</p><div class="row ch qf" id="qfl">${QF.map((q,j)=>`<button data-f="${j}">${q[0]}（${q[2]}）</button>`).join('')}</div><div id="qli"></div>`;
+ $('qfl').onclick=e=>{const b=e.target.closest('button');if(b)qdraw(+b.dataset.f)};qdraw(0); $('bk').hidden=!!x.one;$('ev').innerHTML=[...EV,`<b>確かめられていないこと：</b>質問と選択肢、分野の分け方はこのページのために作ったもので、大人数での検証はしていません。見出しの4つの分け方（答えの一致と正解が、それぞれ半分以上か）も、このページで決めた目安です。多くの人が選びやすい答えは、相手を知らなくても当たりやすくなります。`].map(t=>`<li>${t}</li>`).join('');$('es').innerHTML='出典：'+SRC}};
 const boot=d=>{let o=d?.ver===3?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(o?.ver===3){const b=blank();S=Object.assign(b,o,{c:{...b.c,...o.c}});S.ppl.forEach((p,i)=>{if(!p.name)p.name=(i+1)+'人目'});const c=S.c;c.ls=c.ls.filter(x=>dec(x.a)&&(!x.b||dec(x.b)));if(!c.ls[c.cur])c.cur=0;if(![10,20,30,40].includes(c.n))c.n=10;if(c.in&&!dec(c.in)||c.a&&!dec(c.a)||c.st&&c.v2!==3){c.in=c.a='';c.st=0;c.tmp=[];c.i=0;if(['quiz','pass','recv','mine','pair'].includes(S.v))S.v='home'}c.v2=3}const m=location.hash.match(/#c=([0-9A-Za-z-]+)/);if(m){const hs=location.hash;try{history.replaceState(null,'',location.pathname)}catch(e){}const r=got(hs);if(r===1)return;S.tab='c';show('home',1);$('cer').textContent=r===2?'これはあなた自身のリンクです。相手から届いたリンクを開いてください。':'リンクが途中で切れているようです。届いたリンクかコードを、全部コピーしてここに貼ってください。';return}show(S.v,1)};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(boot):boot(h?.data);
