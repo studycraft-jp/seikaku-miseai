@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
 <title>性格と恋愛の見せ合い</title>
-<meta name="claude:search" content="自分の性格や恋愛の傾向を測り、友達と結果を見せ合うページ。性格は10問・30問・60問、恋愛は9問・28問・46問。相性は10か15の場面で、自分の答えと相手の答えの予想を選び、どこが似ていて、どこを知らなかったかを見る。1台で交代するか、2台でコードを送り合う。自分のことだけ答えると横棒で傾向が出る。恋愛は2人の位置を地図に並べ、場面ごとの違いを比べる。黄色い背景に赤と青の顔の絵。ビッグファイブ、愛着スタイル、ECR-RS、ECR-GO、恋愛診断。">
+<meta name="claude:search" content="自分の性格や恋愛の傾向を測り、友達と結果を見せ合うページ。性格は10問・30問・60問、恋愛は9問・28問・46問。相性は10・20・30・40問で、自分の答えと相手の答えの予想を選び、どこが似ていて、どこを知らなかったかを見る。1台で交代するか、2台でコードを送り合う。自分のことだけ答えると横棒で傾向が出る。恋愛は2人の位置を地図に並べ、場面ごとの違いを比べる。黄色い背景に赤と青の顔の絵。ビッグファイブ、愛着スタイル、ECR-RS、ECR-GO、恋愛診断。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
 <style>
@@ -27,7 +27,7 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 #home fieldset{border:0;margin:20px 0 0;padding:0;display:grid;gap:8px}#home legend{font-weight:700;padding:0;margin-bottom:6px}
 #kind{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}#kind button{min-height:56px;font-size:20px;font-weight:900}#kind button[aria-pressed=true]{background:#1d1b16;color:#fff}
 .op{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 14px;border:2px solid #1d1b16;border-radius:14px;cursor:pointer}
-.op:has(input:checked){background:#fff;box-shadow:inset 0 0 0 2px #1d1b16}.op input{width:20px;height:20px;accent-color:#d93a25;flex:none}.op b{font-size:20px;font-weight:900;width:3.2em;flex:none}.op span{font-size:14px;line-height:1.4}
+.op:has(input:disabled){opacity:.4;cursor:default}.op:has(input:checked){background:#fff;box-shadow:inset 0 0 0 2px #1d1b16}.op input{width:20px;height:20px;accent-color:#d93a25;flex:none}.op b{font-size:20px;font-weight:900;width:3.2em;flex:none}.op span{font-size:14px;line-height:1.4}
 .nm{display:block;font-weight:700;margin-top:18px}.nm input{width:100%;min-height:48px;border:2px solid #1d1b16;border-radius:14px;background:#fff;color:#1d1b16;padding:8px 14px;margin-top:6px;font-size:16px}
 </style>
 <main>
@@ -64,7 +64,7 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 <label class="nm"><span id="nml">呼び名（空欄でもOK）</span><input id="nm" maxlength="12" autocomplete="off"></label>
 <label class="nm" id="ptw">相手の呼び名（空欄でもOK）<input id="pt" maxlength="12" autocomplete="off"></label>
 <div class="row"><button class="go" id="start">はじめる</button><button id="old">前の結果を見る</button></div>
-<div id="cin"><label class="nm">相手から届いたコードかリンク<input id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="コードかリンクを貼る"></label><div class="row" style="margin-top:10px"><button id="cgo">結果を合わせる</button></div><p id="cer" class="sub" role="status"></p></div>
+<div id="cpend" class="sub" hidden><p id="cpt"></p><div class="row" style="margin-top:10px"><button id="cpx">届いたコードを使わない</button></div></div><div id="cin"><label class="nm">相手から届いたコードかリンク<input id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="コードかリンクを貼る"></label><div class="row" style="margin-top:10px"><button id="cgo">結果を合わせる</button></div><p id="cer" class="sub" role="status"></p></div>
 <p class="sub" id="hn"></p>
 </div></section>
 
@@ -198,7 +198,7 @@ const track=(pos,l,e)=>`<div class="tr" role="img" aria-label="${esc(l)}"><i cla
 const nameOf=(p,i)=>p.name||(i+1)+'人目';
 const KEY='misea1',blank=()=>({ver:3,v:'home',n:10,name:'',ppl:[],cur:0,i:0,tmp:[],who:0,oth:-1,tab:'',c:{n:10,how:1,me:'',pt:'',ls:[],cur:0,st:0,tmp:[],i:0,a:'',in:''}});
 let S=blank();const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const kind=()=>{const c=S.tab==='c';$('kc').setAttribute('aria-pressed',c);$('fc').hidden=$('ptw').hidden=$('cin').hidden=!c;$('hn').textContent=c?'回答はこの端末に保存され、コードを送るまで誰にも渡りません。':'見せ合って比べるなら、同じ種類でそろえてください。回答はこの端末にだけ保存されます。';if(c)return ckind();$('nml').textContent='呼び名（空欄でもOK）';const l=isL(S.n);$('n'+S.n).checked=true;$('kp').setAttribute('aria-pressed',!l);$('kl').setAttribute('aria-pressed',l);$('fp').hidden=l;$('fl').hidden=!l;$('start').textContent=(l?'恋愛':'性格')+S.n+'問をはじめる'};
+const kind=()=>{const c=S.tab==='c';$('kc').setAttribute('aria-pressed',c);$('fc').hidden=$('ptw').hidden=$('cin').hidden=$('cpend').hidden=!c;$('hn').textContent=c?'回答はこの端末に保存され、コードを送るまで誰にも渡りません。':'見せ合って比べるなら、同じ種類でそろえてください。回答はこの端末にだけ保存されます。';if(c)return ckind();$('nml').textContent='呼び名（空欄でもOK）';const l=isL(S.n);$('n'+S.n).checked=true;$('kp').setAttribute('aria-pressed',!l);$('kl').setAttribute('aria-pressed',l);$('fp').hidden=l;$('fl').hidden=!l;$('start').textContent=(l?'恋愛':'性格')+S.n+'問をはじめる'};
 const show=(v,quiet)=>{S.v=v;for(const x of['home','quiz','res','pass','mine','recv','pair'])$(x).hidden=x!==v;
  if(v==='home'){kind();$('nm').value=S.name;$('old').hidden=!(S.tab==='c'?S.c.ls.some(x=>x.b):S.ppl.length);if(S.tab==='c'){$('nm').value=S.c.me;$('pt').value=S.c.pt;$('cer').textContent=''}}
  if(v==='quiz')S.c.st?cquiz():quiz();if(CV[v])CV[v]();if(v==='res')res();keep();
@@ -305,6 +305,8 @@ const W0=[
 [6,'出かけた先での写真は？','たくさん撮る','人に撮ってもらう','景色や食べ物だけ撮る','ほとんど撮らない'],
 [7,'人のうわさ話になったら？','つい乗ってしまう','聞くだけにする','話題を変える','その場を離れる']];
 const W=W0.map(w=>w.slice(1));
+// 予想の画面だけ、問題文の「自分」「相手」を書きかえる（wは相手の呼び名）
+const GQ={0:w=>`友達との待ち合わせ。${w}はいつ着く？`,9:w=>`2人で旅行。${w}がやりがちな役は？`,14:w=>`${w}は、人に直してほしい所があるとき、どうする？`,23:w=>`${w}は、自分が悪かったと気づいたら、どうする？`,28:w=>`${w}が、人にされて一番困るのは？`,36:w=>`${w}は、ちがう意見を言われたら、どうする？`,38:w=>`${w}は、自分の将来のことをどう考えている？`};
 // 1問につき「自分」「予想」の2回＋最後に「何問当たったと思う？」
 const CQ=n=>{const o=[];for(let i=0;i<n;i++)o.push({i,w:0},{i,w:1});o.push({last:1});return o};
 // ---- コード：答え2ビット×問題数×2＋自信5ビット＋確認用の余り。10問=12文字、20問=20文字、30問=28文字、40問=40文字（自信は6ビット）
@@ -315,15 +317,15 @@ const dec=t=>{t=clean(t||'');const n=+Object.keys(CL).find(k=>CL[k]===t.length)|
  const k=x%CM;x/=CM;if((x%CM+CK)%CM!==k)return null;const sure=Number(x%SR(n));x/=SR(n);if(sure>n)return null;const v=[];for(let i=0;i<2*n;i++){v.unshift(Number(x%4n));x/=4n}if(x)return null;
  return{n,me:v.filter((_,i)=>i%2===0),gu:v.filter((_,i)=>i%2),sure,t:t.match(/.{4}/g).join('-')}};
 const C=()=>S.c,meN=x=>x.me||(x.one?'1人目':'あなた'),ptN=x=>x.pt||(x.one?'2人目':'相手');
-const ckind=()=>{const c=C();$('c'+c.n).checked=true;$('h'+c.how).checked=true;$('kp').setAttribute('aria-pressed',false);$('kl').setAttribute('aria-pressed',false);$('fp').hidden=$('fl').hidden=true;$('nml').textContent=c.how===1?'1人目の呼び名（空欄でもOK）':'あなたの呼び名（空欄でもOK）';$('ptw').firstChild.textContent=c.how===1?'2人目の呼び名（空欄でもOK）':'相手の呼び名（空欄でもOK）';$('cin').hidden=c.how===1;$('start').textContent='相性'+c.n+'問をはじめる'};
+const ckind=()=>{const c=C(),pd=c.in?dec(c.in):null;if(pd){c.n=pd.n;c.how=2}$('c'+c.n).checked=true;for(const n of[10,20,30,40])$('c'+n).disabled=!!pd&&n!==pd.n;$('h1').disabled=!!pd;$('cpend').hidden=!pd;if(pd)$('cpt').textContent=`相手から届いたコード（${pd.n}問版）と合わせます。問題数とやり方は、コードに合わせて決まっています。`;$('h'+c.how).checked=true;$('kp').setAttribute('aria-pressed',false);$('kl').setAttribute('aria-pressed',false);$('fp').hidden=$('fl').hidden=true;$('nml').textContent=c.how===1?'1人目の呼び名（空欄でもOK）':'あなたの呼び名（空欄でもOK）';$('ptw').firstChild.textContent=c.how===1?'2人目の呼び名（空欄でもOK）':'相手の呼び名（空欄でもOK）';$('cin').hidden=c.how===1||!!pd;$('start').textContent='相性'+c.n+'問をはじめる'};
 for(const n of[10,20,30,40])$('c'+n).onchange=()=>{C().n=n;ckind();keep()};for(const h of[1,2])$('h'+h).onchange=()=>{C().how=h;ckind();keep()};
 $('pt').oninput=()=>{C().pt=$('pt').value.trim();keep()};
 const cstart=()=>{const c=C();c.me=$('nm').value.trim();c.pt=$('pt').value.trim();c.tmp=[];c.i=0;c.st=c.how===1?1:3;show('quiz')};
 // st 1:1台の1人目 2:1台の2人目 3:2台の自分
 const cquiz=()=>{const c=C(),Q=CQ(c.n),q=Q[c.i],who=c.st===2?(c.me||'1人目'):(c.pt||(c.how===1?'2人目':'相手')),my=c.st===2?(c.pt||'2人目'):(c.me||(c.how===1?'1人目':'あなた'));
- $('ends').hidden=true;$('opts').className=q.last?'n6':'';$('qn').textContent=(c.how===1?my+'の番　':'')+(q.last?'最後に':(q.i+1)+' / '+c.n+'　'+AR[W0[q.i][0]]);$('bar').firstElementChild.style.width=(c.i+1)/Q.length*100+'%';
+ $('ends').hidden=true;$('opts').className=q.last?'n6':'';$('qn').textContent=(c.how===1?my+'の番　':'')+(q.last?'最後に':(q.i+1)+' / '+c.n+'　'+(q.w?who+'の予想':'自分の答え')+'　'+AR[W0[q.i][0]]);$('bar').firstElementChild.style.width=(c.i+1)/Q.length*100+'%';
  $('stem').className=q.last||!q.w?'tag':'tag gu';$('stem').textContent=q.last?'答え合わせの前に':q.w?who+'は、どれを選ぶと思う？':my==='あなた'?'あなたなら？':my+'自身の答えは？';
- $('q').textContent=q.last?`${who}の答え、${c.n}問中いくつ当たったと思う？`:W[q.i][0];
+ $('q').textContent=q.last?`${who}の答え、${c.n}問中いくつ当たったと思う？`:q.w&&GQ[q.i]?GQ[q.i](who):W[q.i][0];
  $('opts').innerHTML=(q.last?[...Array(c.n+1).keys()]:W[q.i].slice(1)).map((l,j)=>`<button data-n="${j+1}" aria-pressed="${c.tmp[c.i]===j+1}">${l}</button>`).join('')};
 const cpick=v=>{const c=C(),N=CQ(c.n).length;c.tmp[c.i]=v;if(c.i<N-1){c.i++;return show('quiz')}
  const k=enc(c.n,c.tmp),st=c.st;c.tmp=[];c.i=0;c.st=0;
@@ -334,7 +336,7 @@ $('pgo').onclick=()=>{const c=C();c.st=2;c.tmp=[];c.i=0;show('quiz')};$('pno').o
 // 届いたコード。1=画面を出した 0=読めない
 const got=t=>{const d=dec(t),c=C();if(!d)return 0;if(c.ls.some(x=>x.a===d.t&&!x.one))return 2;S.tab='c';c.in=d.t;c.st=0;c.how=2;show('recv');return 1};
 const put=(i,e)=>{const v=got($(i).value);if(v===1)$(i).value='';$(e).textContent=v===1?'':v===2?'これはあなた自身のコードです。相手から届いたものを入れてください。':'読みとれませんでした。文字が全部合っているか確かめてください。'};
-$('cgo').onclick=()=>put('cd','cer');$('cgo2').onclick=()=>put('cd2','cer2');
+$('cgo').onclick=()=>put('cd','cer');$('cpx').onclick=()=>{C().in='';keep();ckind()};$('cgo2').onclick=()=>put('cd2','cer2');
 $('rl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=C(),d=dec(c.in);if(b.dataset.i==='x'){c.in='';return show('home')}if(b.dataset.i==='n'){c.n=d.n;c.me=c.pt='';c.tmp=[];return show('home')}
  const x=c.ls[+b.dataset.i];x.b=c.in;c.in='';c.cur=+b.dataset.i;show('pair')};
 const SITE='https://studycraft-jp.github.io/seikaku-miseai/',lnk=()=>SITE+'?openExternalBrowser=1#c='+C().ls[C().cur].a;
@@ -359,19 +361,19 @@ const SRC='[1] Savitsky et al.（2011）<i>Journal of Experimental Social Psycho
 const CV={
 pass:()=>{const c=C(),b=c.pt||'2人目',a=c.me||'1人目';$('ph1').textContent=b+'にスマホを渡してください';$('ph2').textContent=`${b}も同じ${c.n}問に答えます。${a}の答えは、終わるまで見えません。結果では、2人の答えと予想が全部出ます。`;$('pgo').textContent=b+'がはじめる'},
 mine:()=>{const c=C(),x=c.ls[c.cur];if(!x)return show('home');$('mh').textContent=x.b?'相手にもコードを送る':'答え終わりました。コードを相手に送ってください';$('mp').textContent=x.b?'相手がこのコードを入れると、相手のスマホでも同じ結果が見られます。':'送るのは、どちらか片方だけで大丈夫です。相手がもう答えていれば、相手のスマホにすぐ結果が出ます。まだなら、リンクから答えられます。';$('code').textContent=x.a;$('code').className=x.a.length>30?'l w':x.a.length>14?'l':'';$('qr').innerHTML=qrSvg(lnk());$('qr').nextElementSibling.hidden=!$('qr').innerHTML;$('scp').textContent=$('cer2').textContent='';$('min2').hidden=!!x.b;$('mres').hidden=!x.b;$('shr').hidden=!navigator.share},
-recv:()=>{const c=C(),d=dec(c.in);if(!d)return show('home');const L=c.ls.map((x,i)=>({x,i})).filter(o=>!o.x.b&&!o.x.one&&dec(o.x.a).n===d.n);
- $('rp').textContent=L.length?'誰のコードですか？ その人とやったものを選ぶと、結果が出ます。':`${d.n}問版です。あなたも同じ${d.n}問に答えると、このスマホに2人の結果が出ます。もう答えたのに出てこないときは、答えたときのブラウザを開いて、コード ${d.t} を入れてください。`;
+recv:()=>{const c=C(),d=dec(c.in);if(!d)return show('home');$('recv').querySelector('h1').textContent=`相手の${d.n}問の結果が届きました`;const L=c.ls.map((x,i)=>({x,i})).filter(o=>!o.x.b&&!o.x.one&&dec(o.x.a).n===d.n);
+ $('rp').textContent=L.length?'誰のコードですか？ その人とやったものを選ぶと、結果が出ます。':`あなたも同じ${d.n}問に答えると、このスマホに2人の結果が出ます。コードに名前は入らないので、相手の呼び名は次の画面で入れてください。もう答えたのに出てこないときは、答えたときのブラウザを開いて、コード ${d.t} を入れてください。`;
  $('rl').innerHTML=L.map(o=>`<button class="go" data-i="${o.i}">${esc(ptN(o.x))}${L.length>1?'（'+(o.i+1)+'番目に答えた人）':''}</button>`).join('')+`<button ${L.length?'':'class="go" '}data-i="n">${L.length?'この人とはまだ答えていない':'自分も答える'}</button><button data-i="x">やめる</button>`},
 pair:()=>{const c=C(),x=c.ls[c.cur];if(!x?.b)return show('home');const A=dec(x.a),B=dec(x.b),a=meN(x),b=ptN(x),ea=esc(a),eb=esc(b),M=match(A,B),N=M.N,nd=need(N),h=(M.ha+M.hb)/(2*N),hi=M.ha+M.hb>=need(2*N)&&h>=.5,sm=M.same/N>=.5;pa=0;$('pd').textContent='この相性の結果を消す';
  const D=c.ls.map((y,i)=>({y,i})).filter(o=>o.y.b);$('pch').hidden=D.length<2;$('pch').innerHTML=D.map(o=>`<button data-i="${o.i}" aria-pressed="${o.i===c.cur}">${esc(meN(o.y))}と${esc(ptN(o.y))}</button>`).join('');
  const ty=sm?(hi?['似ていて、よくわかり合っている2人','説明しなくても通じることが多そうです。']:['似ているのに、まだ気づいていない2人','思っているより、同じことを考えています。']):(hi?['ちがいを、よく知っている2人','好みは分かれても、相手の選び方が見えています。']:['まだまだ発見がある2人','相手の意外な一面が、いくつも見つかりました。']);
  $('pt1').textContent=`${a}と${b}は、${ty[0]}`;$('big').innerHTML=`<b>${M.ha+M.hb}</b><span>/ ${2*N}問　当てた</span>`;$('pt2').textContent=`${ty[1]}数字は、おたがいの答えを当てた数の合計です。勘だけで選ぶと、平均${N/2}問くらい当たります。`;
- const nm=['ちがうのに、気づいていなかった','ちがうと、ちゃんと知っていた','同じなのに、気づいていなかった','同じだと、わかっていた'];
+ const nm=['ちがうのに、予想が外れた','ちがうと、ちゃんと知っていた','同じなのに、予想が外れた','同じだと、わかっていた'];
  $('st').innerHTML=[0,1,2,3].map(k=>`<div${k?'':' class="hot"'}><b>${M.g[k].length}</b>${nm[k]}</div>`).join('');
  const bar=(n,who,ot,hit,sure,pj,col)=>{const d=sure-hit;return`<div class="hb"><div class="hd"><h3>${n}の予想</h3><span class="lv" style="color:${col}">${hit} / ${N}問 正解</span></div><div class="bar" role="img" aria-label="${n}は${hit}問正解、自信は${sure}問"><i style="width:${hit/N*100}%;background:${col}"></i><u style="left:${sure/N*100}%"></u></div><p>自信は${sure}問（点線）。${d>=2?`<b>思っていたより${d}問少なめ。</b>わかっているつもりだった所がありそうです。`:d<=-2?`<b>思っていたより${-d}問多く当たっています。</b>自分で思うより、相手をわかっています。`:'<b>自信と実際が、ほぼ同じです。</b>'}${hit<nd?`（${nd}問以上で、勘とは言いにくくなります）`:''}${pj?`<br>はずした${N-hit}問のうち${pj}問は、「自分と同じはず」と思った答えでした。`:''}</p></div>`};
  $('hit').innerHTML='<h2>どれだけ相手をわかっていた？</h2>'+bar(ea,a,b,M.ha,A.sure,M.pa,'var(--me)')+bar(eb,b,a,M.hb,B.sure,M.pb,'var(--fr)');
  const card=(o,k)=>{const w=W[o.i],t=[];if(!o.ha)t.push(`${ea}の予想では、${eb}は「${w[o.ga+1]}」`);if(!o.hb)t.push(`${eb}の予想では、${ea}は「${w[o.gb+1]}」`);return`<div class="cd${k?'':' hot'}"><h3>${w[0]}</h3><dl><dt style="color:var(--me)">${ea}</dt><dd>${w[o.a+1]}</dd><dt style="color:var(--fr)">${eb}</dt><dd>${w[o.b+1]}</dd></dl>${t.length?`<p>${t.join('<br>')}</p>`:''}</div>`};
- const ds=['すれちがいやすいのはここです。「なんでそれを選んだ？」と聞いてみてください。','好みは別でも、相手の答えを2人とも当てています。','2人の答えは同じでした。片方か両方が、ちがうと思っていました。','2人とも、相手も同じだと当てました。'];
+ const ds=['すれちがいやすいのはここです。2人の答えはちがっていて、片方か両方が予想を外しました。「なんでそれを選んだ？」と聞いてみてください。','好みは別でも、相手の答えを2人とも当てています。','2人の答えは同じでした。片方か両方が、ちがうと思っていました。','2人とも、相手も同じだと当てました。'];
  const ar=AR.map((t,k)=>{const L=M.L.filter(o=>W0[o.i][0]===k);return{t,n:L.length,s:L.filter(o=>o.same).length,h:L.filter(o=>o.ha).length+L.filter(o=>o.hb).length}}).filter(o=>o.n).sort((p,q)=>q.s/q.n-p.s/p.n),az=ar[ar.length-1];
  const mx=ar.filter(o=>o.s/o.n===ar[0].s/ar[0].n),mn=ar.filter(o=>o.s/o.n===az.s/az.n),jn=z=>z.map(o=>'「'+o.t+'」').join('');
  $('ls').innerHTML=(N>=20?`<h2>分野ごとに見ると</h2><p class="sub">${mx.length+mn.length<=5&&ar[0].s/ar[0].n>az.s/az.n?`答えが一番そろったのは${jn(mx)}、一番分かれたのは${jn(mn)}です。`:'分野による大きなかたよりはありません。'}1分野の問題が少ないので、だいたいの傾向です。</p>${ar.map(o=>`<div class="f"><div class="hd"><h3>${o.t}</h3><span class="lv">${o.n}問中 ${o.s}問が同じ</span></div><div class="bar"><i style="width:${o.s/o.n*100}%"></i></div><p>おたがいの答えを当てたのは ${2*o.n}回中 ${o.h}回</p></div>`).join('')}`:'')+
