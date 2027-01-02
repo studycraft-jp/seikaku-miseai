@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>性格と恋愛の見せ合い</title>
-<meta name="claude:search" content="自分の性格や恋愛の傾向を測り、友達と結果を見せ合うページ。性格は10問・30問・60問、恋愛は9問・28問・46問。相性は10・20・30・40問で、自分の答えと相手の答えの予想を選び、どこが似ていて、どこを知らなかったかを見る。1台で交代するか、2台でコードを送り合う。自分のことだけ答えると横棒で傾向が出る。恋愛は2人の位置を地図に並べ、場面ごとの違いを比べる。黄色い背景に赤と青の顔の絵。ビッグファイブ、愛着スタイル、ECR-RS、ECR-GO、恋愛診断。">
-<meta property="og:title" content="性格と恋愛の見せ合い">
+<title>診断テスト</title>
+<meta name="claude:search" content="診断テスト。性格・恋愛・相性を測り、友達と結果を見せ合うページ。性格は10問・30問・60問、恋愛は9問・28問・46問。相性は10・20・30・40問で、自分の答えと相手の答えの予想を選び、どこが似ていて、どこを知らなかったかを見る。1台で交代するか、2台でコードを送り合う。自分のことだけ答えると横棒で傾向が出る。恋愛は2人の位置を地図に並べ、場面ごとの違いを比べる。黄色い背景に赤と青の顔の絵。ビッグファイブ、愛着スタイル、ECR-RS、ECR-GO、恋愛診断。">
+<meta property="og:title" content="診断テスト">
 <meta property="og:description" content="相性診断のリンクが届いたら、開いて同じ問題に答えてください。2人の答えを合わせて、どこが似ていて、どこを知らなかったかが出ます。">
 <meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -44,8 +44,8 @@ a{color:inherit}.sub{color:var(--sub);font-size:14px}
 <g fill="#fff"><ellipse cx="222" cy="112" rx="17" ry="20"/><ellipse cx="418" cy="112" rx="17" ry="20"/></g>
 <g fill="#1d1b16"><circle cx="229" cy="114" r="9"/><circle cx="411" cy="114" r="9"/></g>
 </svg>
-<h1 tabindex="-1">性格と恋愛の見せ合い</h1>
-<p>自分の性格や恋愛の傾向を、友達と見せ合えます。2人で相性も見られます。</p>
+<h1 tabindex="-1">診断テスト</h1>
+<p>性格、恋愛、相性の3つの診断ができます。結果は友達と見せ合えて、相性は2人で答え合わせをします。</p>
 <div id="kind" role="group" aria-label="種類"><button id="kp">性格</button><button id="kl">恋愛</button><button id="kc">相性</button></div>
 <fieldset id="fp"><legend>問題数を選ぶ</legend>
 <label class="op"><input type="radio" name="n" id="n10" value="10" checked><b>10問</b><span>約1分。ざっくり知りたいとき</span></label>
@@ -388,8 +388,8 @@ const rsat=x=>{const a=meN(x),b=ptN(x),P=PP();
  $('sat').innerHTML=h;$('kcode').textContent=klines(x);{const [ia,ib]=zin(x);$('kzl').hidden=!(x.za&&x.zb&&(!ia||!ib));$('kz').checked=x.rz!==0;$('kz').onchange=()=>{x.rz=$('kz').checked?1:0;keep()}}
  $('sat').querySelectorAll('select').forEach(el=>el.onchange=()=>{const k=el.dataset.s==='a'?['ka','za']:['kb','zb'],v=el.value;if(v===''){x[k[0]]='-';delete x[k[1]]}else if(v==='l'){if(el.dataset.s==='a'){x.za=x.zla;x.ka='l'}else{x.zb=x.zl;x.kb='l'}}else{const p=S.ppl[+v];x[k[1]]=zOf(p);x[k[0]]=pkey(p)}keep();rsat(x)})};
 const SITE=/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://studycraft-jp.github.io/seikaku-miseai/',zp=x=>x.zs&&x.za&&x.zs===x.ka,mkl=(c,z,n,to)=>SITE+'?openExternalBrowser=1#c='+c+(z?'&p='+zenc(z):'')+(n?'&n='+encodeURIComponent(n):'')+(to?'&to='+encodeURIComponent(to):''),lnk=()=>{const x=C().ls[C().cur];return mkl(x.a,zp(x)?x.za:null,x.me,x.pt)},
-klines=x=>`${meN(x)}のコード：${x.a}\n${ptN(x)}のコード：${x.b}`,zin=x=>[!!x.za&&(x.one||x.ka==='l'||x.zs===x.ka),!!x.zb&&(x.one||x.kb==='l')],rlnk=x=>{const [ia,ib]=zin(x),za=x.za&&(ia||x.rz!==0)?x.za:null,zb=x.zb&&(ib||x.rz!==0)?x.zb:null;return SITE+'?openExternalBrowser=1#r='+x.a+'.'+x.b+(za?'&p='+zenc(za):'')+(zb?'&q='+zenc(zb):'')+(x.me?'&n='+encodeURIComponent(x.me):'')+(x.pt?'&to='+encodeURIComponent(x.pt):'')},rmsg=x=>{const n=dec(x.a).n,w=x.me&&x.pt?x.me+'と'+x.pt+'の':'2人の';return `【性格と恋愛の見せ合い】\n${w}相性診断（${n}問）の結果だよ。\n下のリンクを開くと、答えなくても2人の結果が見られるよ。データが消えたときも、このリンクでまた見られるよ。`},
-smsg=()=>{const x=C().ls[C().cur],n=dec(x.a).n,hd=(x.me?x.me+'から':'')+(x.pt?x.pt+'へ':'');return '【性格と恋愛の見せ合い】\n'+(hd?hd+'\n':'')+(x.b?`相性診断${n}問、答え終わったよ。下のリンクを開くと、2人の結果が出るよ。`:`相性診断（${n}問）に答えたよ。下のリンクを開いて、同じ${n}問に答えてね。答え終わると結果が出るよ。その結果のリンクを、${x.me||'私'}にも送ってね。`+(zp(x)?'\n性格診断（10問・30問・60問のどれか）にも答えておくと、研究をもとにした満足度の目安も出るよ。':''))};
+klines=x=>`${meN(x)}のコード：${x.a}\n${ptN(x)}のコード：${x.b}`,zin=x=>[!!x.za&&(x.one||x.ka==='l'||x.zs===x.ka),!!x.zb&&(x.one||x.kb==='l')],rlnk=x=>{const [ia,ib]=zin(x),za=x.za&&(ia||x.rz!==0)?x.za:null,zb=x.zb&&(ib||x.rz!==0)?x.zb:null;return SITE+'?openExternalBrowser=1#r='+x.a+'.'+x.b+(za?'&p='+zenc(za):'')+(zb?'&q='+zenc(zb):'')+(x.me?'&n='+encodeURIComponent(x.me):'')+(x.pt?'&to='+encodeURIComponent(x.pt):'')},rmsg=x=>{const n=dec(x.a).n,w=x.me&&x.pt?x.me+'と'+x.pt+'の':'2人の';return `【診断テスト】\n${w}相性診断（${n}問）の結果だよ。\n下のリンクを開くと、答えなくても2人の結果が見られるよ。データが消えたときも、このリンクでまた見られるよ。`},
+smsg=()=>{const x=C().ls[C().cur],n=dec(x.a).n,hd=(x.me?x.me+'から':'')+(x.pt?x.pt+'へ':'');return '【診断テスト】\n'+(hd?hd+'\n':'')+(x.b?`相性診断${n}問、答え終わったよ。下のリンクを開くと、2人の結果が出るよ。`:`相性診断（${n}問）に答えたよ。下のリンクを開いて、同じ${n}問に答えてね。答え終わると結果が出るよ。その結果のリンクを、${x.me||'私'}にも送ってね。`+(zp(x)?'\n性格診断（10問・30問・60問のどれか）にも答えておくと、研究をもとにした満足度の目安も出るよ。':''))};
 $('shr').onclick=async()=>{try{await navigator.share({text:smsg(),url:lnk()})}catch(e){if(e.name!=='AbortError')$('scp').textContent='送る画面を開けませんでした。「リンクをコピー」を使ってください。'}};
 $('cpl').onclick=async()=>{try{await navigator.clipboard.writeText(smsg()+'\n'+lnk());$('scp').textContent='説明とリンクをコピーしました。LINEなどに貼って送ってください。'}catch(e){$('scp').textContent='コピーできませんでした。コードを長押しでコピーするか、そのまま伝えてください。'}};
 $('mhome').onclick=()=>show('home');$('mres').onclick=()=>show('pair');$('nw').onclick=()=>{C().me=C().ls[C().cur]?.me||'';C().pt='';show('home')};
