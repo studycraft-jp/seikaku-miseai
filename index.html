@@ -293,7 +293,7 @@ const QR=text=>{const D=[...new TextEncoder().encode(text)],E=[0,10,16,26,18,24,
  let best=0,bp=1e9;for(let m=0;m<8;m++){ap(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m}ap(m)}ap(best);fmt(best);return M};
 const qrSvg=t=>{const M=QR(t);if(!M)return'';const N=M.length;let d='';M.forEach((r,y)=>r.forEach((c,x)=>{if(c)d+=`M${x+4} ${y+4}h1v1h-1z`}));return`<svg viewBox="0 0 ${N+8} ${N+8}" role="img" aria-label="リンクのQRコード" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`};
 // ---- 相性診断 ----
-const SITE=location.protocol==='https:'&&/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://studycraft-jp.github.io/seikaku-miseai/';
+const SITE=location.protocol==='https:'&&location.hostname==='studycraft-jp.github.io'?location.origin+location.pathname:'https://studycraft-jp.github.io/seikaku-miseai/';
 // 1人分を「問題数2桁・相手の種類1桁・答えの数字・呼び名」の文字列にする。2人分は「-」でつなぐ
 const enc=p=>String(p.n).padStart(2,'0')+(p.n===9?p.who:0)+p.a.join('')+encodeURIComponent(p.name||'').replace(/[-_.!~*'()]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase());
 const dec=s=>{const n=+s.slice(0,2);if(![9,10,28,30,60].includes(n))return null;const who=+s[2],N=K[n].q.length,ans=s.slice(3,3+N);
